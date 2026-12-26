@@ -1,0 +1,43 @@
+name: Load website version 7
+on:
+  push:
+    paths: ['.github/workflows/load.yml']
+permissions:
+  contents: write
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the Cloudflare copy, check every file, then save
+        run: |
+          cat > /tmp/sums <<'EOF'
+          643195d77b35771db6f9f385150abba0271168b0a7316f593d3e39fbe755c21e  index.html
+          d9015630ce44776817f932147125577e4d060486a8a4ea028b56abc67ee66346  sw.js
+          69f441663c399dea8d3bf2f4b41d7740eac41efd35f69913858b1ee2e827aacb  pocket-kit/index.html
+          3a7cf9583f80f0004889a17951f8045954ec2f24a2390ca13074b94406ed47ba  pocket-kit/sw.js
+          fb00d2210529d5b9eea5c0fed235908a0adf79f95328ee500240623e92282a67  pocket-kit/manifest.webmanifest
+          1e2b982c83aa6498abac1dbe66781a2cf2c92fcffd61f6ac057083a38a4b07c7  pocket-kit/icon-192.png
+          bf31447496fdbcbc6684fa12d85b522bcbe96adec5490f18617956367df3f635  pocket-kit/icon-512.png
+          d2a7bca9c7e0903730b8239e0d7e39e06327973b5f284b5398550b8aec573153  pocket-kit/icon-mask.png
+          8db02809ab7dcf179f21fc1d394150ef98e7aa0a97a4b8902e071454ae32e3ce  pocket-kit/apple-touch-icon.png
+          72dca3d16062fcdd303d6604d19ec0c49eec3b94926413bba390c9aa2f9f244a  pocket-kit/Blackout-Pocket-Kit.html
+          EOF
+          B=https://beforethelightsgoout.pages.dev
+          mkdir -p /tmp/new/pocket-kit
+          for i in $(seq 1 330); do
+            ok=1
+            while read -r h f; do
+              curl -fsSL -H 'Cache-Control: no-cache' "$B/$f?t=$i" -o "/tmp/new/$f" || ok=0
+            done < /tmp/sums
+            if [ $ok = 1 ] && (cd /tmp/new && sha256sum -c /tmp/sums); then break; fi
+            ok=0; sleep 60
+          done
+          [ "$ok" = 1 ] || exit 1
+          cp -r /tmp/new/. .
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A
+          git commit -m 'Website version 7 with the Blackout Pocket Kit'
+          git push
