@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Official offline-first companion field portal for The Lights Out Series by The Magic of V Creative Studios — blackout calculators, live outage timers, and field checklists." />
-  <meta property="og:title" content="Before the Lights Go Out — Offline Field Portal | The Lights Out Series" />
+  <meta property="og:title" content="Before the Lights Go Out | The Lights Out Series" />
   <meta property="og:description" content="Official offline-first companion field portal for The Lights Out Series by The Magic of V Creative Studios — blackout calculators, live outage timers, and field checklists." />
   <meta name="theme-color" content="#f6f3eb" id="meta-theme-color" />
-  <title>Before the Lights Go Out — Offline Field Portal | The Lights Out Series</title>
+  <title>Before the Lights Go Out | The Lights Out Series</title>
   <link rel="canonical" href="https://beforethelightsgoout.github.io/">
   <meta property="og:url" content="https://beforethelightsgoout.github.io/">
   <meta property="og:image" content="https://beforethelightsgoout.github.io/images/blackout-manual-cover.webp">
@@ -1011,6 +1011,85 @@
     .typographic-jacket:has(> img.book-art) > :not(img.book-art) { display:none !important; }
     .typographic-jacket > img.book-art { width:100%; height:auto; margin:0; display:block; }
     html, body { overflow-x:clip; }
+    /* ===== VERSION 6: PLAIN LAYOUT, FREE EMERGENCY TOOLS ===== */
+    .view { display:none; } .view.active { display:block; }
+    .view > .container { padding-top:1.1rem; padding-bottom:1rem; }
+    body { padding-bottom:calc(74px + env(safe-area-inset-bottom)); }
+    .top-bar { padding-block:.55rem; }
+    .top-bar-inner { flex-wrap:nowrap !important; gap:.5rem; }
+    #main-nav { position:fixed; left:0; right:0; bottom:0; z-index:900; display:flex; background:var(--bg-surface); border-top:2px solid var(--border-strong); padding:6px 6px calc(6px + env(safe-area-inset-bottom)); gap:4px; }
+    #main-nav a { flex:1; min-height:54px; display:flex; align-items:center; justify-content:center; text-align:center; text-decoration:none; color:var(--ink-primary); font-weight:700; font-size:.92rem; line-height:1.12; border-radius:10px; padding:4px 2px; }
+    #main-nav a[aria-current="page"] { background:var(--ink-primary); color:var(--bg-paper); }
+    #main-nav a:focus-visible, .door:focus-visible, .v6 button:focus-visible, .v6 summary:focus-visible { outline:3px solid var(--accent-amber); outline-offset:2px; }
+    .v6 h1 { font-size:clamp(2rem,8.5vw,3.1rem); text-wrap:balance; margin:.2rem 0 .7rem; }
+    .v6 h2 { font-size:1.5rem; margin:0 0 .4rem; }
+    .v6 .lead { font-size:1.12rem; color:var(--ink-primary); max-width:38rem; }
+    .v6 .block { margin:0 0 1.6rem; }
+    .v6 .panel { background:var(--bg-card); border:2px solid var(--border-strong); border-radius:var(--radius-lg); padding:1.1rem; margin:0 0 1.3rem; }
+    .v6 .fine { font-size:.92rem; color:var(--ink-secondary); }
+    .door { display:block; width:100%; text-align:left; border:0; border-radius:var(--radius-lg); padding:1.2rem 1.15rem; margin:0 0 .85rem; color:#fff; text-decoration:none; cursor:pointer; font-family:var(--font-body); }
+    .door b { display:block; font-family:var(--font-display); text-transform:uppercase; font-size:1.7rem; line-height:1.12; letter-spacing:.02em; }
+    .door span { display:block; font-size:1.06rem; margin-top:.35rem; line-height:1.4; }
+    .door.now { background:#991b1b; } .door.ready { background:#2f5d50; }
+    .door.signal { background:var(--bg-card); color:var(--ink-primary); border:2px solid var(--border-strong); }
+    .door.signal b { font-size:1.25rem; }
+    html.red-headlamp .door.now, html.red-headlamp .door.ready { background:#2a0c0c; color:#ff6b6b; border:2px solid #ff3b3b; }
+    .call { display:flex; align-items:center; justify-content:space-between; gap:.8rem; border:2px solid var(--accent-crimson); border-radius:var(--radius-md); padding:.7rem .9rem; margin:0 0 1.2rem; }
+    .call p { margin:0; color:var(--ink-primary); }
+    .call a { flex:none; background:var(--accent-crimson); color:#fff; font-weight:700; text-decoration:none; border-radius:10px; padding:.75rem 1rem; }
+    html.red-headlamp .call a { color:#120606; }
+    .big { display:flex; width:100%; min-height:56px; align-items:center; justify-content:center; border-radius:12px; border:2px solid var(--border-strong); background:var(--bg-elevated); color:var(--ink-primary); font:700 1.08rem/1.25 var(--font-body); padding:.7rem 1rem; margin:0 0 .65rem; cursor:pointer; text-align:center; text-decoration:none; }
+    .big.go { background:#1c1917; border-color:#1c1917; color:#fff; } .big.red { background:#991b1b; border-color:#991b1b; color:#fff; }
+    html.red-headlamp .big.go, html.red-headlamp .big.red { background:#ff5959; color:#120606; border-color:#ff5959; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:.65rem; } .row2 .big { margin:0; } .row2 { margin-bottom:.65rem; }
+    .step-n { font-weight:700; color:var(--ink-secondary); margin:0 0 .3rem; }
+    .bar { height:10px; border-radius:9px; background:var(--bg-surface); overflow:hidden; margin:.2rem 0 1rem; } .bar i { display:block; height:100%; width:0; background:var(--accent-sage); }
+    #step-title { font-family:var(--font-display); text-transform:uppercase; font-size:1.65rem; line-height:1.15; margin:0 0 .5rem; }
+    #step-body { font-size:1.14rem; color:var(--ink-primary); }
+    .food { list-style:none; margin:0; padding:0; } .food li { padding:.75rem 0; border-top:1px solid var(--border-hairline); }
+    .food b { font-size:1.12rem; display:block; } .food .t { font-size:1.05rem; } .food .bad { color:var(--accent-crimson); font-weight:700; }
+    .v6 details { border-top:1px solid var(--border-hairline); } .v6 details:last-of-type { border-bottom:1px solid var(--border-hairline); }
+    .v6 summary { cursor:pointer; font-weight:700; font-size:1.1rem; padding:.95rem .1rem; min-height:52px; }
+    .v6 details p { color:var(--ink-primary); font-size:1.05rem; }
+    .v6 label { font-weight:700; display:block; margin:0 0 .25rem; font-size:1rem; }
+    .v6 input[type=text], .v6 input[type=number], .v6 input[type=time], .v6 select, .v6 textarea { width:100%; min-height:52px; font-size:1.1rem; margin-bottom:.8rem; }
+    .v6 .tick { display:flex; gap:.75rem; align-items:flex-start; padding:.75rem 0; border-top:1px solid var(--border-hairline); font-weight:400; font-size:1.06rem; margin:0; cursor:pointer; color:var(--ink-primary); }
+    .v6 .tick input { flex:none; width:28px; height:28px; margin:0; accent-color:#2f5d50; }
+    .v6 .tick.done span { color:var(--ink-secondary); text-decoration:line-through; }
+    .v6 .opts { display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 1rem; }
+    .v6 .opts label { font-size:1rem; font-weight:400; display:flex; gap:.45rem; align-items:center; border:2px solid var(--border-hairline); border-radius:10px; padding:.55rem .7rem; margin:0; min-height:48px; cursor:pointer; background:var(--bg-elevated); }
+    .v6 .opts input { width:22px; height:22px; margin:0; accent-color:#2f5d50; }
+    .chips { display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 .8rem; }
+    .chips button { min-height:46px; border-radius:10px; border:2px solid var(--border-strong); background:var(--bg-elevated); color:var(--ink-primary); font:700 1rem var(--font-body); padding:.4rem .8rem; cursor:pointer; }
+    #morse-view { font-family:var(--font-mono); font-size:1.05rem; word-spacing:.35em; overflow-wrap:anywhere; margin:0 0 .8rem; color:var(--ink-primary); min-height:1.6em; }
+    #cpr-dot { width:120px; height:120px; border-radius:50%; margin:.6rem auto 1rem; background:var(--accent-crimson); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.2rem; transform:scale(.8); } #cpr-dot.on { transform:scale(1); }
+    #resume { display:none; border-left:0; } #resume.show { display:block; }
+    .about-book { display:flex; gap:1rem; align-items:flex-start; } .about-book img { width:96px; height:auto; border-radius:6px; flex:none; }
+    .top-bar .brand-cluster { font-size:.86rem; min-width:0; } .top-bar .btn { white-space:nowrap; }
+    body:not(.on-book) #btn-lock-portal { display:none; }
+    #reader-gate .grid-2 { margin-top:1.4rem; }
+    /* full-screen signal */
+    #full { position:fixed; inset:0; z-index:99999; background:#000; color:#fff; display:none; } #full.show { display:block; }
+    #full.lit { background:#fff; } #full.lamp-white { background:#fff; } #full.lamp-red { background:#ff1a00; } #full.sign { background:#fff; color:#000; }
+    #full-text { position:absolute; inset:1rem 1rem 6.5rem; display:flex; align-items:center; justify-content:center; text-align:center; font-family:var(--font-display); text-transform:uppercase; line-height:1.05; font-weight:700; overflow:hidden; overflow-wrap:normal; white-space:pre-wrap; }
+    #full-foot { position:absolute; left:1rem; right:1rem; bottom:calc(1rem + env(safe-area-inset-bottom)); max-width:32rem; margin:0 auto; }
+    #full-msg { background:#000; color:#fff; border-radius:10px; padding:.5rem .8rem; margin:0 0 .6rem; font:700 1.1rem var(--font-mono); text-align:center; overflow-wrap:anywhere; } #full-msg:empty { display:none; } #full-msg mark { background:#f59e0b; color:#000; }
+    #full-stop { width:100%; min-height:64px; border-radius:12px; border:3px solid #fff; box-shadow:0 0 0 3px #000; background:#991b1b; color:#fff; font:700 1.25rem var(--font-body); cursor:pointer; }
+    @media (min-width:760px) {
+      body { padding-bottom:0; }
+      #main-nav { position:sticky; top:0; bottom:auto; justify-content:center; border-top:0; border-bottom:2px solid var(--border-strong); padding:6px; }
+      #main-nav a { flex:0 1 11rem; min-height:46px; }
+      .top-bar { position:static !important; }
+      .doors { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+      .v6 .container { max-width:820px; }
+    }
+    @media (max-width:759px) { .top-bar { position:static !important; } #offline-status-pill { display:none; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+    @media print {
+      #main-nav, #full { display:none !important; } body { padding:0; }
+      body.print-one * { visibility:hidden; } body.print-one .print-me, body.print-one .print-me * { visibility:visible; }
+      body.print-one .print-me { position:absolute; left:0; top:0; width:100%; border:0; } body.print-one .print-me .no-print, body.print-one .print-me .no-print * { visibility:hidden; display:none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1022,41 +1101,230 @@
       <div class="brand-cluster">
         <span class="brand-mark">
           <span class="brand-stamp" aria-hidden="true">V</span>
-          BEFORE THE LIGHTS GO OUT · OFFLINE FIELD PORTAL
+          BEFORE THE LIGHTS GO OUT
         </span>
         <span id="offline-status-pill" class="status-pill">● Online</span>
       </div>
       <div class="top-actions">
         <button type="button" id="btn-headlamp-toggle" class="btn btn-outline btn-sm btn-pill" aria-pressed="false">
           <span id="headlamp-icon">🔦</span>
-          <span id="headlamp-label">Toggle Headlamp</span>
+          <span id="headlamp-label">Red light</span>
         </button>
         <button type="button" id="btn-lock-portal" class="btn btn-outline btn-sm btn-pill hidden" onclick="lockReaderPortal()">
-          🔒 Lock Portal
+          Lock
         </button>
       </div>
     </div>
   </header>
+  <nav id="main-nav" aria-label="Main">
+    <a href="#home">Home</a><a href="#now">Power's out</a><a href="#ready">Get ready</a><a href="#signal">Signal</a><a href="#book">Book tools</a>
+  </nav>
 
+  <main id="view-home" class="view v6 active"><div class="container">
+    <div id="resume" class="panel"><h2 id="resume-title"></h2><p id="resume-food"></p><a class="big go" href="#now">Pick up where you left off</a></div>
+    <h1>Is your power out right now?</h1>
+    <div class="doors">
+      <a class="door now" href="#now"><b>Yes, it's out</b><span>I'll walk you through the first hour, one step at a time.</span></a>
+      <a class="door ready" href="#ready"><b>Not yet. Help me get ready</b><span>A short list for your household. The first part takes about ten minutes.</span></a>
+    </div>
+    <a class="door signal" href="#signal"><b>I need to signal somebody</b><span>Flash a message, sound a whistle, hold up a sign, or text where you are.</span></a>
+    <div class="call"><p><strong>Is someone in danger?</strong> Call first. This page can wait.</p><a href="tel:911">Call 911</a></div>
+    <section class="block">
+      <h2>Keep this on your phone</h2>
+      <p id="save-line">Open this page once while you have internet, and it keeps working without it.</p>
+      <p class="fine"><strong>iPhone:</strong> tap Share, then Add to Home Screen. <strong>Android:</strong> tap the three dots, then Add to Home screen. Turn on airplane mode for a second and open it, so you know it works.</p>
+      <p class="fine">There's no account, and nothing you type here gets sent to me.</p>
+    </section>
+    <section class="block about-book">
+      <img src="images/blackout-manual-cover.webp" width="1020" height="1320" alt="Cover of The 90-Day Blackout Manual" onerror="this.style.display='none'">
+      <div><h2>Got the book?</h2>
+        <p>This is the free companion to <strong>The 90-Day Blackout Manual</strong>. The calculators, water log, radio sheet and kids' section open with one word from the book.</p>
+        <a class="big" href="#book">Open the book tools</a>
+        <a class="big" href="https://www.amazon.com/dp/B0HVHBSMW5">See the book on Amazon</a></div>
+    </section>
+  </div></main>
+
+  <main id="view-now" class="view v6"><div class="container">
+    <h1>Okay. One thing at a time.</h1>
+    <div class="call"><p><strong>Smell gas, or a CO alarm going off?</strong> Get everyone outside now. Call from out there.</p><a href="tel:911">Call 911</a></div>
+
+    <section class="panel" id="steps" aria-live="polite">
+      <p class="step-n" id="step-n"></p><div class="bar"><i id="step-bar"></i></div>
+      <h2 id="step-title"></h2><p id="step-body"></p><div id="step-extra"></div>
+      <button type="button" class="big go" id="step-next">Done. What's next?</button>
+      <button type="button" class="big" id="step-back">Go back one</button>
+    </section>
+
+    <section class="panel" id="food">
+      <h2>Is my food still good?</h2>
+      <p>Tell me when the power went out.</p>
+      <button type="button" class="big go" id="out-now">It just went out</button>
+      <div class="row2"><div><label for="out-day">Day</label><select id="out-day"><option value="0">Today</option><option value="1">Yesterday</option><option value="2">2 days ago</option><option value="3">3 days ago</option></select></div><div><label for="out-time">Time</label><input type="time" id="out-time"></div></div>
+      <button type="button" class="big" id="out-set">Use this time</button>
+      <p id="out-line" role="status"></p><ul class="food" id="food-list"></ul>
+      <p class="fine">Keep the doors shut. Never judge food by smell or looks. When in doubt, throw it out.</p>
+    </section>
+
+    <section class="block"><h2>What do you need help with?</h2><div id="help-list"></div></section>
+
+    <section class="panel" id="cpr">
+      <h2>Someone collapsed and isn't breathing right</h2>
+      <p>This is for a teen or an adult.</p>
+      <ol><li>Call 911 and put the phone on speaker. Send someone for an AED, a defibrillator, if there's one nearby.</li><li>Lay them flat on their back. Put the heel of one hand in the center of the chest, and your other hand on top.</li><li>Push straight down, hard and fast, at least 2 inches. Let the chest come all the way back up each time.</li><li>Keep going until help takes over.</li></ol>
+      <div id="cpr-dot" aria-hidden="true">PUSH</div>
+      <button type="button" class="big red" id="cpr-btn">Start the beat</button>
+      <p class="fine">It ticks 110 times a minute. The American Heart Association says 100 to 120. If 911 tells you something different, do what they say.</p>
+    </section>
+
+    <section class="block">
+      <h2>Light and battery</h2>
+      <div class="row2"><button type="button" class="big" data-lamp="white">White room light</button><button type="button" class="big" data-lamp="red">Red night light</button></div>
+      <p class="fine">These use the screen. Turn your brightness down and turn on battery saver when you don't need them. Keep emergency alerts on.</p>
+    </section>
+
+    <section class="block"><button type="button" class="big" id="power-back">The power's back on</button><div id="back-text" hidden></div></section>
+  </div></main>
+
+  <main id="view-ready" class="view v6"><div class="container">
+    <h1>Let's get you ready</h1>
+    <p class="lead">You don't have to do this all at once, and you don't need a bunker. Tell me who's in the house and I'll make your list.</p>
+    <section class="panel no-print">
+      <h2>Who's at home?</h2>
+      <div class="row2"><div><label for="h-adults">Adults</label><input type="number" id="h-adults" min="0" max="30" inputmode="numeric"></div><div><label for="h-kids">Kids</label><input type="number" id="h-kids" min="0" max="30" inputmode="numeric"></div></div>
+      <div class="row2"><div><label for="h-pets">Pets, total pounds</label><input type="number" id="h-pets" min="0" max="2000" inputmode="numeric"></div><div><label for="h-days">Be ready for</label><select id="h-days"><option value="3">3 days</option><option value="7">1 week</option><option value="14">2 weeks</option></select></div></div>
+      <p style="font-weight:700;color:var(--ink-primary);margin-bottom:.4rem;">Tap anything that's true</p>
+      <div class="opts" id="h-opts"></div>
+    </section>
+    <section class="panel" id="plan">
+      <h2>Your list</h2><p id="plan-count" role="status"></p><div class="bar no-print"><i id="plan-bar"></i></div>
+      <div id="plan-list"></div>
+      <button type="button" class="big no-print" data-print="plan" style="margin-top:1rem;">Print my list</button>
+    </section>
+    <section class="panel" id="family-card">
+      
+            <h2>Your family card</h2>
+            <p style="font-size:1rem;">Fill this in once and print it for the fridge. It's saved only on this phone.</p>
+            <div class="grid-2">
+              <div>
+                <label for="grab-contact">Out-of-town person to text</label>
+                <input type="text" id="grab-contact" placeholder="Aunt Sarah · (555) 234-5678" oninput="saveGrabCard()" />
+              </div>
+              <div>
+                <label for="grab-rally">Where we meet, and a backup</label>
+                <input type="text" id="grab-rally" placeholder="Oak Park Pavilion / Fire Station #4" oninput="saveGrabCard()" />
+              </div>
+              <div>
+                <label for="grab-water-valve">Where the water shuts off</label>
+                <input type="text" id="grab-water-valve" placeholder="Front yard meter box / Garage wall" oninput="saveGrabCard()" />
+              </div>
+              <div>
+                <label for="grab-gas-breaker">Where the gas valve and breaker box are</label>
+                <input type="text" id="grab-gas-breaker" placeholder="West side yard (wrench tied) / Hallway" oninput="saveGrabCard()" />
+              </div>
+              <div>
+                <label for="grab-radio">Radio station for emergencies</label>
+                <input type="text" id="grab-radio" placeholder="162.550 MHz / AM 840" oninput="saveGrabCard()" />
+              </div>
+              <div>
+                <label for="grab-meds">Medicine and medical notes</label>
+                <input type="text" id="grab-meds" placeholder="Insulin in kitchen door · EpiPen in pack" oninput="saveGrabCard()" />
+              </div>
+            </div>
+          
+      <button type="button" class="big no-print" data-print="family-card" style="margin-top:1rem;">Print this card</button>
+    </section>
+    <section class="panel" id="practice">
+      <h2>Try a one-hour practice blackout</h2>
+      <p>Pick an evening. Turn off the lights and the TV, and leave the fridge, medical gear and alarms plugged in. You'll learn more in an hour than from any list. Kids usually love it.</p>
+      <p id="prac-clock" style="font:700 2.4rem var(--font-mono);color:var(--ink-primary);margin:.3rem 0;">60:00</p>
+      <button type="button" class="big go" id="prac-btn">Start the hour</button>
+      <div id="prac-list"></div>
+      <label for="prac-note" style="margin-top:1rem;">What did you wish you had?</label><textarea id="prac-note" rows="3" placeholder="Batteries that fit. A can opener. The breaker box."></textarea>
+    </section>
+  </div></main>
+
+  <main id="view-signal" class="view v6"><div class="container">
+    <h1>Get somebody's attention</h1>
+    <div class="call"><p><strong>Got any signal at all?</strong> Call. If a call won't go through, try a text to 911. It doesn't work everywhere.</p><a href="tel:911">Call 911</a></div>
+    <section class="panel">
+      <h2>Flash SOS</h2><p>It flashes over and over until you stop it. Turn your brightness all the way up and point the phone at the people you want to reach.</p>
+      <div class="opts" id="sig-opts"><label><input type="checkbox" id="use-torch"> Use the flashlight too</label><label><input type="checkbox" id="use-sound"> Beep too</label></div>
+      <button type="button" class="big red" id="sos-go">Flash SOS</button>
+      <p id="sig-status" role="status" style="font-weight:700;color:var(--ink-primary);"></p>
+      <p class="fine">For the flashlight, your phone will ask to use the camera, because that's how a web page reaches the light. No picture gets taken. Some phones won't allow it, but the screen works on all of them.</p>
+      <p class="fine">Flashing light can trigger seizures in some people. Don't look straight at it.</p>
+    </section>
+    <section class="panel">
+      <h2>Flash your own message</h2>
+      <p>Type it, and your phone flashes it in Morse code. It uses the flashlight and beep choices above.</p>
+      <label for="m-text">Your message</label><input type="text" id="m-text" maxlength="60" autocomplete="off" placeholder="NEED WATER">
+      <div class="chips" id="m-chips"></div>
+      <p id="m-info" class="fine" style="margin-bottom:.2rem;" role="status"></p><p id="morse-view" aria-label="Your message in dots and dashes"></p>
+      <label for="m-speed">Speed</label><select id="m-speed"><option value="300">Slow, easier to read</option><option value="200">Faster</option></select>
+      <button type="button" class="big go" id="m-go">Flash my message</button>
+      <p class="fine">Not many people read Morse, so keep it to a word or two. If you're not sure anyone will understand it, use SOS. Most people know that one.</p>
+    </section>
+    <section class="panel">
+      <h2>Sound a whistle</h2><p>Three loud blasts, a pause, then three more. Three of anything is a call for help. Turn your volume all the way up, and keep it away from ears.</p>
+      <button type="button" class="big go" id="whistle-btn">Start the whistle</button>
+      <p class="fine">A real whistle is a lot louder and doesn't need charging. Put one on your key ring.</p>
+    </section>
+    <section class="panel">
+      <h2>Hold up a sign</h2><p>Your words, as big as the screen will go. Good through a window.</p>
+      <label for="s-text">What should it say?</label><input type="text" id="s-text" maxlength="60" autocomplete="off" placeholder="HELP">
+      <div class="chips" id="s-chips"></div>
+      <button type="button" class="big go" id="s-go">Show my sign</button>
+    </section>
+    <section class="panel">
+      <h2>Tell someone where you are</h2><p>A text will often get through when a call won't. Send one, then save your battery.</p>
+      <a class="big" id="sms-ok" href="sms:?&body=The%20power%20is%20out%20here.%20We%27re%20okay.%20I%27m%20saving%20my%20battery%2C%20so%20I%27ll%20check%20in%20later.">Text "We're okay"</a>
+      <button type="button" class="big go" id="loc-btn">Find my location</button>
+      <p id="loc-out" role="status"></p><div id="loc-acts"></div>
+      <p class="fine">Your phone can often find you without internet. It may take a minute, and it works better outside.</p>
+    </section>
+  </div></main>
+
+  <div id="full" role="dialog" aria-modal="true" aria-label="Full-screen signal"><div id="full-text"></div><div id="full-foot"><div id="full-msg"></div><button type="button" id="full-stop">STOP</button></div></div>
+
+  <div id="view-book" class="view">
   <!-- =========================================================================
        STATE 1: FRONT-PORCH EDITORIAL SHOWCASE & READER GATE (LOCKED STATE)
   ========================================================================= -->
-  <main id="reader-gate" class="gate-wrapper">
+  <div id="reader-gate" class="gate-wrapper">
     <div class="container">
-      <section class="hero-banner">
-        <div class="hero-eyebrow">The Lights Out Series · The Magic of V Creative Studios · Master Edition · January 2027</div>
-        <h1 class="hero-title">Offline Blackout Calculators, Live Outage Timers &amp; Field Manual Assistant</h1>
-        <p style="font-size:1.06rem; max-width:74ch;">
-          The free companion to <strong>The 90-Day Blackout Manual</strong>: calculators, food timers, printable logs and a radio frequency sheet. Open it once while you're online and it keeps working without internet. The <strong>Red Headlamp</strong> button dims it for night reading.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1.1rem;">
-          <button type="button" class="btn btn-outline" onclick="openChapterZeroModal()">
-            📖 Read Free: Don't Fall for the Feed
-          </button>
-        </div>
-      </section>
+      <section class="v6"><h1>Tools for people who have the book</h1><p class="lead">Calculators, the water log, printable logs, the radio sheet and the kids' section. Type one word from the book and they stay open on this phone.</p><p class="fine">Don't have the book? The first-hour steps, your list and the signal tools are free, and they always will be.</p><button type="button" class="big" onclick="openChapterZeroModal()">Read a free piece: 8 viral myths</button></section>
 
       <!-- CLEAN TYPOGRAPHIC BOOK JACKETS (OR REAL EMBEDDED COVER IMAGES) -->
-      <section class="grid-2" aria-label="Published Books in The Lights Out Series">
+      
+
+      <!-- BLIND READER VERIFICATION GATE -->
+      <section class="gate-card" aria-labelledby="gate-heading">
+        <div class="hero-eyebrow">Have your book handy · No account or password</div>
+        <h2 id="gate-heading" style="font-size:1.55rem;">Open the book tools</h2>
+        <p style="margin-bottom:0.45rem;">
+          Pick the page you have open and type the word it asks for. You only do this once on this phone.
+        </p>
+
+        <div class="gate-tabs" role="tablist" aria-label="Book Verification Tabs">
+          <button type="button" id="gate-tab-0" class="gate-tab-btn active" onclick="selectGatePrompt(0)">Page 27</button>
+          <button type="button" id="gate-tab-1" class="gate-tab-btn" onclick="selectGatePrompt(1)">Page 29 Check</button>
+          <button type="button" id="gate-tab-2" class="gate-tab-btn" onclick="selectGatePrompt(2)">Operation Lights Out</button>
+        </div>
+
+        <div class="gate-prompt-panel">
+          <label id="gate-question-label" for="gate-answer-input" style="font-size:1rem; margin-bottom:0.6rem;">
+            Enter the last word of the bottom callout on Page 27 of <em>The 90-Day Blackout Manual</em>.
+          </label>
+          <form id="gate-unlock-form" onsubmit="submitGateAnswer(event)" class="gate-form-row">
+            <input type="text" id="gate-answer-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type the word from Page 27..." required />
+            <button type="submit" id="gate-unlock-btn" class="btn btn-primary" onclick="submitGateAnswer(event)">Open the tools</button>
+          </form>
+          <div id="gate-error-msg" class="gate-error hidden" role="alert">
+            That's not the word I'm looking for. Check the page number and try again.
+          </div>
+        </div>
+      </section>
+<section class="grid-2" aria-label="Published Books in The Lights Out Series">
         <!-- BOOK 1: THE 90-DAY BLACKOUT MANUAL -->
         <article class="book-showcase-card">
           <div class="typographic-jacket jacket-90day">
@@ -1110,66 +1378,38 @@
           </div>
         </article>
       </section>
-
-      <!-- BLIND READER VERIFICATION GATE -->
-      <section class="gate-card" aria-labelledby="gate-heading">
-        <div class="hero-eyebrow">Have your book handy · No account or password</div>
-        <h2 id="gate-heading" style="font-size:1.55rem;">Unlock the Interactive Field Portal</h2>
-        <p style="margin-bottom:0.45rem;">
-          Select which book or page you have open below and enter the exact word or code printed on that page. Once verified, this device stays unlocked offline and enables the standalone USB thumb-drive export.
-        </p>
-
-        <div class="gate-tabs" role="tablist" aria-label="Book Verification Tabs">
-          <button type="button" id="gate-tab-0" class="gate-tab-btn active" onclick="selectGatePrompt(0)">Page 27</button>
-          <button type="button" id="gate-tab-1" class="gate-tab-btn" onclick="selectGatePrompt(1)">Page 29 Check</button>
-          <button type="button" id="gate-tab-2" class="gate-tab-btn" onclick="selectGatePrompt(2)">Operation Lights Out</button>
-        </div>
-
-        <div class="gate-prompt-panel">
-          <label id="gate-question-label" for="gate-answer-input" style="font-size:1rem; margin-bottom:0.6rem;">
-            Enter the last word of the bottom callout on Page 27 of <em>The 90-Day Blackout Manual</em>.
-          </label>
-          <form id="gate-unlock-form" onsubmit="submitGateAnswer(event)" class="gate-form-row">
-            <input type="text" id="gate-answer-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type the word from Page 27..." required />
-            <button type="submit" id="gate-unlock-btn" class="btn btn-primary" onclick="submitGateAnswer(event)">Unlock Field Portal →</button>
-          </form>
-          <div id="gate-error-msg" class="gate-error hidden" role="alert">
-            That entry does not match the printed book text. Verify which tab is selected above and check your page again.
-          </div>
-        </div>
-      </section>
     </div>
-  </main>
+  </div>
 
   <!-- =========================================================================
        STATE 2: UNLOCKED OFFLINE FIELD PORTAL (6 OPERATIONAL MODULES)
   ========================================================================= -->
-  <main id="unlocked-portal" class="hidden">
+  <div id="unlocked-portal" class="hidden">
     <div class="container">
       <!-- TOP COMMAND BAR -->
       <div class="command-bar no-print">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
-          <span class="badge badge-sage">✓ Book Verified</span>
+          <span class="badge badge-sage">✓ Book tools are open</span>
           <span class="mono" style="font-size:0.78rem; color:var(--ink-secondary);">
             Your notes stay on this device
           </span>
         </div>
         <div class="command-actions">
-          <button type="button" class="btn btn-crimson btn-sm" onclick="jumpToFirst60()">⚡ First 60 Min Emergency Card</button>
+          <button type="button" class="btn btn-crimson btn-sm" onclick="jumpToFirst60()">First-hour steps</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="downloadStandaloneHtml()">💾 Save USB .HTML</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="downloadPlainTextManual()">📄 Offline .TXT</button>
-          <button type="button" id="btn-toggle-all-views" class="btn btn-outline btn-sm" onclick="toggleShowAllSections()">📑 Show All Sections</button>
+          <button type="button" id="btn-toggle-all-views" class="btn btn-outline btn-sm" onclick="toggleShowAllSections()">Show everything</button>
         </div>
       </div>
 
       <!-- 6 CLEAN SCANNABLE PILL TABS -->
       <nav class="pill-nav no-print" aria-label="Portal Workspace Tabs">
-        <button type="button" class="nav-pill active" data-tab="sec-ai" onclick="switchPortalTab('sec-ai', this)">01 · Ask the Manual</button>
-        <button type="button" class="nav-pill" data-tab="sec-outage" onclick="switchPortalTab('sec-outage', this)">02 · Live Outage Mode</button>
-        <button type="button" class="nav-pill" data-tab="sec-calc" onclick="switchPortalTab('sec-calc', this)">03 · Field Calculators</button>
-        <button type="button" class="nav-pill" data-tab="sec-logs" onclick="switchPortalTab('sec-logs', this)">04 · Grab Sheet &amp; Logs</button>
-        <button type="button" class="nav-pill" data-tab="sec-kids" onclick="switchPortalTab('sec-kids', this)">05 · Junior Field Agents</button>
-        <button type="button" class="nav-pill" data-tab="sec-vault" onclick="switchPortalTab('sec-vault', this)">06 · Radio &amp; Notes</button>
+        <button type="button" class="nav-pill active" data-tab="sec-ai" onclick="switchPortalTab('sec-ai', this)">Ask the book</button>
+        <button type="button" class="nav-pill" data-tab="sec-outage" onclick="switchPortalTab('sec-outage', this)">Timers and water</button>
+        <button type="button" class="nav-pill" data-tab="sec-calc" onclick="switchPortalTab('sec-calc', this)">Calculators</button>
+        <button type="button" class="nav-pill" data-tab="sec-logs" onclick="switchPortalTab('sec-logs', this)">Cards and logs</button>
+        <button type="button" class="nav-pill" data-tab="sec-kids" onclick="switchPortalTab('sec-kids', this)">Kids</button>
+        <button type="button" class="nav-pill" data-tab="sec-vault" onclick="switchPortalTab('sec-vault', this)">Radio and notes</button>
       </nav>
 
       <!-- =====================================================================
@@ -1180,7 +1420,7 @@
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
             <div>
               <span class="badge badge-sage">Works offline · 20 topics from the book</span>
-              <h2 style="margin-top:0.35rem;">Ask the Manual — Offline Field Assistant</h2>
+              <h2 style="margin-top:0.35rem;">Ask the book</h2>
             </div>
           </div>
           <p>
@@ -1201,7 +1441,7 @@
 
           <div id="assistant-chat-log" class="chat-log" aria-live="polite">
             <div class="chat-msg assistant">
-              <div class="chat-meta">Field Manual Assistant · Offline Ready</div>
+              <div class="chat-meta">Ask me about</div>
               <div>
                 Ask about bleach dosing, fridge and freezer hours, carbon monoxide, generators, when to leave, the two-bucket toilet, ORS, insulin, heatstroke, wounds, solar, winter warmth, wild plants, or getting the power back on.
               </div>
@@ -1213,17 +1453,26 @@
             <button type="submit" class="btn btn-primary">Search Manual</button>
           </form>
         </div>
-      </section>
+      <div aria-label="Inside the Manual" style="margin-top:1.25rem;">
+        <div class="grid-3">
+          <img class="book-art" src="images/blackout-manual-ch2.webp" alt="Chapter 2: WEEKS 1 TO 2 — WATER, SANITATION &amp; KEEPING THE HOUSE CLEAN illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
+          <img class="book-art" src="images/blackout-manual-ch3.webp" alt="Chapter 3: WEEKS 3 TO 4 — COOKING, FUEL &amp; PANTRY RHYTHM illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
+          <img class="book-art" src="images/blackout-manual-ch4.webp" alt="Chapter 4: MONTH 2 (DAYS 31–60) — SHELTER, CLIMATE &amp; POWER LOOPS illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
+          <img class="book-art" src="images/blackout-manual-ch5.webp" alt="Chapter 5: MONTH 2 (DAYS 31–60) — FIELD MEDICINE, STRESS &amp; MORALE illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
+          <img class="book-art" src="images/blackout-manual-ch6.webp" alt="Chapter 6: MONTH 3 (DAYS 61–90) — SECURITY, NEIGHBORS &amp; BARTER illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
+          <img class="book-art" src="images/blackout-manual-ch7.webp" alt="Chapter 7: DAY 91 &amp; BEYOND — WHEN THE LIGHTS COME BACK ON illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
+        </div>
+      </div></section>
 
       <!-- =====================================================================
            SECTION 02: LIVE OUTAGE MODE (TIMERS, WATER RATION, SAFETY STAMPS)
       ===================================================================== -->
       <section id="sec-outage" class="portal-section">
         <div class="card card-strong card-crimson-rail">
-          <span class="badge badge-crimson">Grid-Down Live Operations</span>
-          <h2 style="margin-top:0.35rem;">Live Outage Mode Command Center</h2>
+          <span class="badge badge-crimson">While the power is out</span>
+          <h2 style="margin-top:0.35rem;">Timers and water</h2>
           <p>
-            Start these timers the moment the lights go out. All countdowns, water draws, and safety timestamps persist locally in your browser even if your phone restarts. Keep emergency alerts switched on.
+            Start these when the power goes out. If you already set the food clock on the Power's out page, they're running. They keep going even if your phone restarts.
           </p>
         </div>
 
@@ -1267,8 +1516,8 @@
 
         <div class="grid-2">
           <div class="card">
-            <h3>Daily Household Water Ration Tracker</h3>
-            <p style="font-size:0.86rem;">Log every gallon drawn so your household stays on pace across your planned reserve window.</p>
+            <h3>Water we have left</h3>
+            <p style="font-size:0.86rem;">Tap when you use some, so you know how many days you have.</p>
             <div class="grid-2" style="margin-bottom:0.75rem;">
               <div>
                 <label for="ration-total-gal">Starting Reserve (Gallons)</label>
@@ -1301,7 +1550,7 @@
           </div>
 
           <div class="card">
-            <h3>1-Tap Critical Safety Timestamps</h3>
+            <h3>When did we last check?</h3>
             <p style="font-size:0.86rem;">Tap to save the date and time of insulin checks, generator checks and CO alarm tests.</p>
             <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
               <button type="button" class="btn btn-outline btn-sm" onclick="addSafetyStamp('💉 Insulin / Cold-Pack Ice Swap')">💉 Insulin Check</button>
@@ -1324,7 +1573,7 @@
           <!-- WATER & BLEACH CALCULATOR -->
           <div class="card card-slate-rail">
             <span class="badge badge-slate">Chapter 2 · Water Protocol</span>
-            <h3 style="margin-top:0.35rem;">Household Water &amp; Bleach Disinfection</h3>
+            <h3 style="margin-top:0.35rem;">How much water, how much bleach</h3>
             <p style="font-size:0.85rem;">Calculates minimum drinking/hygiene reserve (1 gallon per adult per day, 1 gallon per child per day matching Fig 0.2 &amp; Ready.gov, and ~1 oz of water per pound of pet body weight per day, or ~0.78 gal per 100 lb) and unscented bleach dosing.</p>
             <div class="grid-2">
               <div>
@@ -1368,7 +1617,7 @@
           <!-- ROOF RAINWATER CATCHMENT CALCULATOR -->
           <div class="card card-slate-rail">
             <span class="badge badge-slate">Chapter 2 · Rainwater Math</span>
-            <h3 style="margin-top:0.35rem;">Roof Rainwater First-Flush Estimator</h3>
+            <h3 style="margin-top:0.35rem;">Rain off the roof</h3>
             <p style="font-size:0.85rem;">Formula: <code>Inches × Roof Footprint (sq ft) × 0.623 × 0.85 efficiency</code>. The book gives gross runoff; this also shows an estimate after 15% losses.</p>
             <div class="grid-2">
               <div>
@@ -1392,7 +1641,7 @@
           <!-- 90-DAY CALORIE & PANTRY LEDGER -->
           <div class="card card-amber-rail">
             <span class="badge badge-amber">Chapter 3 · Pantry Math</span>
-            <h3 style="margin-top:0.35rem;">90-Day Calorie &amp; Staple Pantry Ledger</h3>
+            <h3 style="margin-top:0.35rem;">How much food</h3>
             <p style="font-size:0.85rem;">A planning estimate at 2,200 kcal/day per adult and 1,600 per child. Real needs vary by person.</p>
             <div class="grid-3">
               <div>
@@ -1418,7 +1667,7 @@
           <!-- LIFEPO4 BATTERY & SOLAR TILT ESTIMATOR -->
           <div class="card card-sage-rail">
             <span class="badge badge-sage">Chapter 4 · Power Math</span>
-            <h3 style="margin-top:0.35rem;">LiFePO4 Runtime &amp; Solar Tilt Estimator</h3>
+            <h3 style="margin-top:0.35rem;">How long the battery lasts</h3>
             <p style="font-size:0.85rem;">A planning estimate. Assumes 15% inverter loss and 90% usable battery. Follow your own battery and inverter limits, and never rely on this alone for medical equipment.</p>
             <div class="grid-2">
               <div>
@@ -1463,7 +1712,7 @@
             <li style="margin-bottom:0.45rem;"><strong>Smell gas? Get out.</strong> Leave without touching switches or using flames, and call for help from outside. Otherwise use battery lights, not candles.</li>
             <li style="margin-bottom:0.45rem;"><strong>Look outside.</strong> Is the whole area dark? Check official alerts. Leave one light switched on so you know when power returns, and turn off or unplug the rest.</li>
             <li style="margin-bottom:0.45rem;"><strong>Check medical gear and CO alarms.</strong> See how long oxygen or CPAP backups will last. Keep insulin cool, never frozen, and follow its label. If you depend on powered medical equipment, arrange help or relocate early.</li>
-            <li style="margin-bottom:0.45rem;"><strong>Shut the fridge and freezer.</strong> Tape them closed and start the timers in Live Outage Mode.</li>
+            <li style="margin-bottom:0.45rem;"><strong>Shut the fridge and freezer.</strong> Tape them closed and start the food clock.</li>
             <li style="margin-bottom:0.45rem;"><strong>Fill clean containers with tap water</strong> only if your supply is safe. Close the water main only if your utility tells you to.</li>
             <li style="margin-bottom:0.45rem;"><strong>Turn on a weather radio and send one family text.</strong> Use low-power mode, but keep your phone on with emergency alerts enabled. Do not use airplane mode.</li>
             <li style="margin-bottom:0.45rem;"><strong>Know when to go.</strong> Follow evacuation orders right away. Leave early for fire, a suspected gas leak, rising water, violence, dangerous heat or cold, failing medical equipment, or not enough safe water.</li>
@@ -1471,39 +1720,10 @@
         </div>
 
         <div class="grid-2">
-          <div class="card">
-            <h3>Fill-In &amp; Print Family Emergency Grab Card</h3>
-            <p style="font-size:0.85rem;">Auto-saves locally on your device. Print a copy for your fridge and your Grab Binder.</p>
-            <div class="grid-2">
-              <div>
-                <label for="grab-contact">Out-of-State Relay Contact &amp; Phone</label>
-                <input type="text" id="grab-contact" placeholder="Aunt Sarah · (555) 234-5678" oninput="saveGrabCard()" />
-              </div>
-              <div>
-                <label for="grab-rally">Primary &amp; Backup Rally Points</label>
-                <input type="text" id="grab-rally" placeholder="Oak Park Pavilion / Fire Station #4" oninput="saveGrabCard()" />
-              </div>
-              <div>
-                <label for="grab-water-valve">Main Water Shutoff Location</label>
-                <input type="text" id="grab-water-valve" placeholder="Front yard meter box / Garage wall" oninput="saveGrabCard()" />
-              </div>
-              <div>
-                <label for="grab-gas-breaker">Gas Valve &amp; Main Breaker Location</label>
-                <input type="text" id="grab-gas-breaker" placeholder="West side yard (wrench tied) / Hallway" oninput="saveGrabCard()" />
-              </div>
-              <div>
-                <label for="grab-radio">Local NOAA / Emergency AM/FM Freq</label>
-                <input type="text" id="grab-radio" placeholder="162.550 MHz / AM 840" oninput="saveGrabCard()" />
-              </div>
-              <div>
-                <label for="grab-meds">Critical Meds / Medical Notes</label>
-                <input type="text" id="grab-meds" placeholder="Insulin in kitchen door · EpiPen in pack" oninput="saveGrabCard()" />
-              </div>
-            </div>
-          </div>
+          
 
           <div class="card">
-            <h3>Neighbor Readiness &amp; Silent Window Signal Slip</h3>
+            <h3>Window cards for neighbors</h3>
             <p style="font-size:0.85rem;">Share this silent check-in key with trusted neighbors before an outage so everyone can signal without shouting or opening doors after dark.</p>
             <div style="background:var(--bg-surface); border:1.5px solid var(--border-strong); border-radius:var(--radius-sm); padding:0.9rem; font-size:0.86rem;">
               <strong>BLOCK SILENT WINDOW SIGNAL KEY</strong>
@@ -1518,7 +1738,7 @@
         </div>
 
         <div class="card">
-          <h3>Staged Pre-Blackout Readiness Checklist</h3>
+          <h3>The full supply list</h3>
           <div class="grid-3">
             <div>
               <span class="badge badge-crimson">Stage 1 · First 72 Hours</span>
@@ -1554,7 +1774,7 @@
         </div>
 
         <div class="card">
-          <h3>Daily Outage Water, Battery &amp; Perimeter Log</h3>
+          <h3>Daily log</h3>
           <table class="field-table">
             <thead>
               <tr>
@@ -1605,7 +1825,7 @@
       <section id="sec-kids" class="portal-section">
         <div class="card card-strong card-slate-rail">
           <span class="badge badge-slate">Operation Lights Out · Junior Field Agent Lab</span>
-          <h2 style="margin-top:0.35rem;">Junior Field Agent Training &amp; Signal Station</h2>
+          <h2 style="margin-top:0.35rem;">For the kids</h2>
           <p style="margin-bottom:0;">
             Practice encoding family check-in notes with the Caesar Cipher wheel, flashing SOS on the Morse code beacon, deploying Silent Window Signal cards, and learning how sprouts and insulated cookers work with a grown-up.
           </p>
@@ -1637,7 +1857,7 @@
           </div>
 
           <div class="card">
-            <h3>Morse Code Flashlight Signal Simulator</h3>
+            <h3>Practice Morse code</h3>
             <p style="font-size:0.85rem;">Flashes the screen beacon and plays a crisp audio tone for any short message (default: <code>SOS</code>).</p>
             <label for="morse-input">Signal Text (Max 16 chars)</label>
             <div class="gate-form-row">
@@ -1689,7 +1909,7 @@
       <section id="sec-vault" class="portal-section">
         <div class="grid-2">
           <div class="card">
-            <h3>Emergency Radio Frequency Reference</h3>
+            <h3>Radio channels</h3>
             <table class="field-table">
               <thead>
                 <tr>
@@ -1724,7 +1944,7 @@
           </div>
 
           <div class="card">
-            <h3>Offline EAS &amp; Broadcast Reception Log</h3>
+            <h3>What we heard on the radio</h3>
             <p style="font-size:0.85rem;">Record station frequencies, timestamps, and instructions heard over battery radio.</p>
             <div class="gate-form-row" style="margin-bottom:0.65rem;">
               <input type="text" id="radio-log-input" placeholder="e.g., 162.550 MHz — Boil water advisory issued for County..." />
@@ -1801,32 +2021,24 @@
           </div>
 
           <div class="card">
-            <span class="badge badge-amber">Future Hindsight Log</span>
-            <h3 style="margin-top:0.35rem;">Manual Updates &amp; Field Notes</h3>
+            <span class="badge badge-amber">What's new</span>
+            <h3 style="margin-top:0.35rem;">Updates</h3>
             <ul style="margin:0.5rem 0 0 1.15rem; padding:0; font-size:0.86rem;">
-              <li style="margin-bottom:0.45rem;"><strong>December 26, 2026:</strong> Every answer, card and calculator updated to match the corrected print edition. If your copy of the book says something different from this page, go with this page and the official sources in Appendix C.</li>
+              <li style="margin-bottom:0.45rem;"><strong>December 26, 2026:</strong> New layout, with a first-hour guide, a list for your household, Morse code and other ways to signal. Every answer still matches the corrected print edition. If your copy of the book says something different from this page, go with this page and the official sources in Appendix C.</li>
               <li><strong>Tip:</strong> Whenever you visit while online, hit <strong>Save USB .HTML</strong> to update your thumb-drive backup.</li>
             </ul>
           </div>
         </div>
       </section>
-      <section aria-label="Inside the Manual" style="margin-top:1.25rem;">
-        <div class="grid-3">
-          <img class="book-art" src="images/blackout-manual-ch2.webp" alt="Chapter 2: WEEKS 1 TO 2 — WATER, SANITATION &amp; KEEPING THE HOUSE CLEAN illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
-          <img class="book-art" src="images/blackout-manual-ch3.webp" alt="Chapter 3: WEEKS 3 TO 4 — COOKING, FUEL &amp; PANTRY RHYTHM illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
-          <img class="book-art" src="images/blackout-manual-ch4.webp" alt="Chapter 4: MONTH 2 (DAYS 31–60) — SHELTER, CLIMATE &amp; POWER LOOPS illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
-          <img class="book-art" src="images/blackout-manual-ch5.webp" alt="Chapter 5: MONTH 2 (DAYS 31–60) — FIELD MEDICINE, STRESS &amp; MORALE illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
-          <img class="book-art" src="images/blackout-manual-ch6.webp" alt="Chapter 6: MONTH 3 (DAYS 61–90) — SECURITY, NEIGHBORS &amp; BARTER illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
-          <img class="book-art" src="images/blackout-manual-ch7.webp" alt="Chapter 7: DAY 91 &amp; BEYOND — WHEN THE LIGHTS COME BACK ON illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
-        </div>
-      </section>
+      
 
     </div>
-  </main>
+  </div>
 
   <!-- =========================================================================
        FOOTER
   ========================================================================= -->
+  </div>
   <section class="container no-print" id="three-addresses" aria-labelledby="three-title" style="padding-block:2rem;">
     <h2 id="three-title" style="margin-bottom:.6rem;">Why this site has three addresses</h2>
     <p style="max-width:42rem;">I'm not being cheap. A regular web address only works while somebody keeps paying for it every year, and someday that somebody won't be me. I want this to outlast me. So it lives in three free places, run by three different outfits, and one of them is a library. If one goes dark, try the next.</p>
@@ -1853,7 +2065,7 @@
           <button type="button" class="btn btn-outline btn-sm" onclick="downloadStandaloneHtml()">💾 Save USB .HTML</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="downloadPlainTextManual()">📄 Offline .TXT</button>
         </div>
-        <button type="button" id="footer-headlamp-toggle" class="btn btn-outline btn-sm btn-pill">🔦 Toggle Headlamp</button>
+        <button type="button" id="footer-headlamp-toggle" class="btn btn-outline btn-sm btn-pill">🔦 Red light</button>
       </div>
     </div>
   </footer>
@@ -1883,7 +2095,7 @@
         <li style="margin-bottom:0.45rem;"><strong>"An idling car can power your house."</strong> A dash socket can't run a heater, and idling burns fuel fast. Never run a car in a garage, even with the door open.</li>
         <li style="margin-bottom:0.45rem;"><strong>"Fish antibiotics are the same as yours."</strong> They are not FDA approved or checked for people. Use only what is prescribed for you.</li>
       </ol>
-      <button type="button" class="btn btn-primary" onclick="closeModal('modal-chapter-zero')">Back to Reader Gate</button>
+      <button type="button" class="btn btn-primary" onclick="closeModal('modal-chapter-zero')">Close</button>
     </div>
   </div>
 
@@ -2058,8 +2270,8 @@
           topBtn.style.color = isOn ? '#ff9494' : '';
         }
         if (iconEl) iconEl.textContent = isOn ? '🔴' : '🔦';
-        if (labelEl) labelEl.textContent = isOn ? 'Red Headlamp: ON' : 'Toggle Headlamp';
-        if (footerBtn) footerBtn.textContent = isOn ? '🔴 Red Headlamp: ON' : '🔦 Toggle Headlamp';
+        if (labelEl) labelEl.textContent = isOn ? 'Red light: on' : 'Red light';
+        if (footerBtn) footerBtn.textContent = isOn ? '🔴 Red light: on' : '🔦 Red light';
       }
 
       window.toggleHeadlampMode = function () {
@@ -2068,7 +2280,7 @@
         const next = !isCurrentlyOn;
         applyHeadlampState(next);
         safeSet(KEYS.HEADLAMP, next ? 'true' : 'false');
-        showToast(next ? 'Red Headlamp Night Mode ON.' : 'Daylight Archival Paper Mode restored.');
+        showToast(next ? 'Red light is on.' : 'Daylight Archival Paper Mode restored.');
       };
 
       /* -----------------------------------------------------------------------
@@ -2151,7 +2363,7 @@
           safeSet(KEYS.UNLOCKED, 'true');
           if (errEl) errEl.classList.add('hidden');
           renderAuthViewState();
-          showToast('Book verified. Offline Field Portal unlocked.');
+          showToast('You got it. The book tools are open.');
           return true;
         } else {
           if (errEl) errEl.classList.remove('hidden');
@@ -2208,7 +2420,7 @@
         if (!isPortalUnlocked()) return;
         document.body.classList.remove('show-all-sections');
         const toggleBtn = document.getElementById('btn-toggle-all-views');
-        if (toggleBtn) toggleBtn.textContent = '📑 Show All Sections';
+        if (toggleBtn) toggleBtn.textContent = 'Show everything';
 
         document.querySelectorAll('.portal-section').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('.nav-pill').forEach(t => t.classList.remove('active'));
@@ -2226,14 +2438,11 @@
         if (!isPortalUnlocked()) return;
         const isAll = document.body.classList.toggle('show-all-sections');
         const btn = document.getElementById('btn-toggle-all-views');
-        if (btn) btn.textContent = isAll ? '🗂️ Tabbed View' : '📑 Show All Sections';
+        if (btn) btn.textContent = isAll ? 'Show one at a time' : 'Show everything';
       };
 
       window.jumpToFirst60 = function () {
-        if (!isPortalUnlocked()) return;
-        switchPortalTab('sec-logs');
-        const card = document.getElementById('first-60-card');
-        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        location.hash = '#now';
       };
 
       /* -----------------------------------------------------------------------
@@ -2740,8 +2949,7 @@
       };
 
       window.resetOutageTimer = function (key, hours) {
-        if (!isPortalUnlocked()) return;
-        const state = getTimersState();
+                const state = getTimersState();
         delete state[key];
         saveTimersState(state);
         const disp = document.getElementById('timer-' + key);
@@ -3216,7 +3424,7 @@
 
       window.downloadPlainTextManual = function () {
         if (!isPortalUnlocked()) return;
-        const lines = ["BEFORE THE LIGHTS GO OUT: OFFLINE QUICK REFERENCE", "The Lights Out Series · The Magic of V Creative Studios · January 2027 edition, updated Dec 26, 2026", "General information, not medical, legal or electrical advice. In an emergency, call 911.", "", "1. THE FIRST 60 MINUTES", "- Smell gas? Get out. Leave without touching switches or using flames, and call for help from outside. Otherwise use battery lights, not candles.", "- Look outside. Is the whole area dark? Check official alerts. Leave one light switched on so you know when power returns, and turn off or unplug the rest.", "- Check medical gear and CO alarms. See how long oxygen or CPAP backups will last. Keep insulin cool, never frozen, and follow its label. If you depend on powered medical equipment, arrange help or relocate early.", "- Shut the fridge and freezer. Tape them closed and start the timers in Live Outage Mode.", "- Fill clean containers with tap water only if your supply is safe. Close the water main only if your utility tells you to.", "- Turn on a weather radio and send one family text. Use low-power mode, but keep your phone on with emergency alerts enabled. Do not use airplane mode.", "- Know when to go. Follow evacuation orders right away. Leave early for fire, a suspected gas leak, rising water, violence, dangerous heat or cold, failing medical equipment, or not enough safe water.", "", "2. ANSWERS FROM THE BOOK", "", "EMERGENCY BLEACH WATER DISINFECTION (Section 2.2 & Appendix A)", "Boiling is best: a full rolling boil for 1 minute, or 3 minutes above 6,500 feet. If you can't boil, use plain, unscented 5% to 9% household bleach and follow the label's drinking-water directions first. Otherwise add 8 drops per gallon of clear water, or 16 drops if it is cloudy, colored or very cold. Stir and wait at least 30 minutes. Bleach does not reliably kill Cryptosporidium, so filter or boil surface water. None of this removes chemicals.", "", "ROOF RAINWATER AND FIRST-FLUSH DIVERTER (Section 2.1)", "Gallons = inches of rain × square feet of roof × 0.623. Run gutters into clean barrels. A first-flush diverter reduces roof debris, but it does not remove all harmful chemicals or germs, so treat the water before drinking it.", "", "FRIDGE & FREEZER SAFE HOURS (Section 1.4)", "Keep the doors shut. A closed refrigerator stays cold about 4 hours, a half-full freezer about 24 hours and a full one about 48. After 4 hours without power, throw out refrigerated perishables unless they stayed at 40°F or below. Cook or refreeze frozen food only if it still has ice crystals or is at 40°F or below. Never judge by smell or looks. When in doubt, throw it out.", "", "WHEN TO LEAVE HOME (Section 1.1)", "Follow evacuation orders immediately. Leave for a safe place if you're threatened by fire, a suspected gas leak, rising floodwater, violence, dangerous temperatures, medical equipment failure, or not enough safe water. Don't wait for it to become life-threatening. If you smell gas, get out without touching switches or using flames, and call for help from outside. Take supplies only if it doesn't slow you down.", "", "CARBON MONOXIDE ALARM (Section 3.5)", "If an alarm sounds or you suspect CO poisoning, get everyone outside immediately and call 911 from outside. Don't stop to investigate, turn off appliances or open windows. Don't go back in until emergency personnel say it's safe. Warning signs include headache, dizziness, weakness, upset stomach, vomiting, chest pain and confusion. Put battery CO alarms on every level and outside each sleeping area, and test them monthly.", "", "GENERATORS, GRILLS AND CARS (Sections 0.4, 3.4 & 4.6)", "Run a generator outdoors only, at least 20 feet from doors, windows and vents, with the exhaust pointed away. Never use a grill, charcoal or an outdoor camp stove indoors. Never run a car in a garage, even with the door open. Never plug a generator, inverter or EV into a wall outlet: it can kill a utility worker. House wiring needs a transfer switch installed by a qualified electrician.", "", "INDOOR HEATERS (Section 4.3)", "Use only heaters approved for indoor use and follow the manual, including its fresh-air opening. Keep 3 feet clear all around, run a CO alarm, and turn the heater off before you sleep. A heater's low-oxygen sensor is not a CO detector. Refuel kerosene heaters outdoors after they cool, with the specified fuel only. Never heat a room with an oven, grill or camp stove.", "", "WINTER TENT-IN-A-ROOM (Section 4.1)", "Pitch a small dome tent in the center of one room, drape wool blankets over it, and put cardboard and foam pads under everyone. Bubble wrap on damp window glass slows heat loss. Keep emergency exits clear. Never run a heater, stove or lantern inside the tent. A tent helps, but it can't guarantee a safe temperature, so relocate if the room gets dangerously cold. Shivering, confusion, slurred speech or drowsiness can mean hypothermia: get medical help.", "", "HEAT EXHAUSTION AND HEATSTROKE (Section 4.2)", "Heatstroke signs in the heat are confusion, slurred speech, staggering, seizures or fainting. Call 911 immediately and don't wait for a temperature reading. Cool the person fast with a cold-water bath if it's safe and you can keep their airway above water, or with cold wet cloths and fanning. Give nothing to drink. For heat exhaustion (heavy sweating, weakness, dizziness, nausea), move somewhere cool, loosen clothing, and give small sips only if fully alert. Get help if they vomit, get worse, or aren't better within an hour.", "", "ORAL REHYDRATION SOLUTION (ORS) (Section 5.1)", "Commercial ORS packets, mixed as directed, are best. The emergency homemade version is 1 liter of safe water + 6 level teaspoons of sugar + 1/2 level teaspoon of table salt, and nothing else. Measure carefully, because too much salt is dangerous. Give frequent small sips and discard what's left after 24 hours. Don't use loperamide with a fever or bloody stool, or for children without medical advice. Get urgent care for persistent vomiting, bloody stool, high fever or little urine. Call 911 for confusion, collapse or severe drowsiness.", "", "INSULIN WITHOUT A FRIDGE (Section 5.3)", "Follow your insulin's label first. Unopened insulin is ideally kept at 36°F to 46°F. In an emergency, the FDA says many insulin vials and cartridges can stay at 59°F to 86°F for up to 28 days. Write down the date it left the fridge. Keep it out of sun and heat and never let it freeze; don't use insulin that has frozen. A clay Zeer pot won't reach fridge temperature. Watch blood sugar closely and ask a pharmacist or doctor if you're unsure.", "", "WOUND CARE (Section 5.2)", "For life-threatening bleeding, call 911 and press hard without letting up. Rinse minor wounds gently with safe running water. Don't pour alcohol or peroxide into a deep wound. Cover with a clean nonstick dressing. Don't close deep, dirty, infected or bite wounds; get medical care. Spreading redness, red streaks, pus, worsening pain or fever may mean infection and need urgent care. Tetanus boosters are due every 10 years, or 5 years for a dirty or major wound.", "", "HAYBOX AND WONDERBAG COOKING, AND SPROUTS (Sections 3.3 & 3.6)", "An insulated cooker finishes a hot pot of food without more fuel. Follow a tested recipe and the cooker's directions, check the food with a thermometer, and hold it at 140°F or above. No fixed time guarantees safety. Use outdoor stoves outdoors only. For sprouts, use certified sprouting seed and rinse twice a day with treated water. Children, older adults, pregnant women and anyone with a weak immune system should not eat raw sprouts. Cooking them thoroughly is safer for everyone.", "", "TWO-BUCKET DRY TOILET (Section 2.3)", "Stop flushing if drains gurgle, sewage backs up, or the lift stations are down. Bucket 1 is urine only. Follow local guidance for disposal, and clean it with soap and water. NEVER add bleach: bleach plus urine makes toxic gas. Bucket 2 is solids only. Line it with a heavy contractor bag, cover each use with two cups of sawdust, peat moss, dry leaves or cool wood ash, and keep the lid on. Store sealed bags away from food, kids, animals and water until you can dispose of them as authorities direct. Wash hands every time.", "", "DOOR AND WINDOW SECURITY (Sections 0.5 & 6.2)", "If someone is trying to get in right now, stay inside and call 911. To prepare ahead: swap short strike-plate and hinge screws for manufacturer-approved structural screws, checking for hidden wiring and pipes. Add steel jamb reinforcers and shatter-resistant film on ground-floor glass. Whatever you add, every door and escape window must still open easily from inside. Plant thorny shrubs away from escape windows.", "", "SOLAR AND LIFEPO4 BATTERIES (Sections 0.4, 4.4 & 4.5)", "The book's basic setup is 400 to 800 watts of panels, a 30 to 60 amp MPPT charge controller, a 12.8V 200 to 400Ah LiFePO4 bank, and a 1,000 to 1,500 watt pure sine inverter, with rated wiring and fuses and qualified installation advice. Never charge a LiFePO4 battery below 32°F. Follow the maker's discharge limits. Turn the inverter off when idle. Tilt panels at your latitude in spring and fall, plus 15° in winter, minus 15° in summer. Shade on one cell can cut the whole string.", "", "WILD PLANTS AND MUSHROOMS (Section 3.8)", "If you aren't 100% certain what a plant is, don't eat it. Never eat wild mushrooms. Skip anything in the carrot and parsley family: hemlock can kill with one bite. Don't trust phone apps, or what animals eat, or a taste test. If you suspect poisoning, call Poison Control at 1-800-222-1222 right away without waiting for symptoms. Call 911 for collapse, a seizure or trouble breathing.", "", "WHEN THE POWER COMES BACK (Section 7.1)", "Follow your utility's instructions. Don't re-energize wet or damaged equipment. If lights look unusually dim or bright, shut off the main breaker if it's safe and call the utility. Unplug sensitive electronics. Once power is steady, turn circuits on a few minutes apart, essentials first. If an electric water heater was drained, refill it before switching its breaker on. Leave testing and repairs to a qualified electrician. Follow any boil-water notice until it's lifted.", "", "DON'T FALL FOR THE FEED: 8 VIRAL MYTHS (Chapters 0 to 5)", "(1) Open bathtubs are for flushing water, not drinking water. (2) Buried shipping containers buckle. (3) Bleach in your main line wrecks plumbing. (4) Boiling doesn't remove chemicals or metals. (5) A flowerpot over tealights doesn't heat a house. (6) The Universal Edibility Test can't prove a plant is safe. (7) An idling car can't power your house. (8) Fish antibiotics aren't approved or checked for people.", "", "JUNIOR FIELD AGENT RULES & WINDOW SIGNALS (Operation Lights Out)", "Kids save flashlight batteries, keep the fridge door shut, and never touch stoves, generators or downed wires. If something feels unsafe, find a grown-up or call 911. Window cards: Green means all clear, Yellow means a non-urgent need, Red means urgent help.", "", "3. FORMULAS", "- Water: at least 1 gallon per person per day, plus about 1 oz per pound of pet per day.", "- Rain: gallons = inches of rain x roof square feet x 0.623.", "- Power: watts = volts x amps. Divide AC watts by inverter efficiency for battery draw.", "", "4. WINDOW CARDS", "- GREEN: safe and OK.", "- YELLOW: non-urgent need.", "- RED: urgent. Call 911 and check on us.", "", "Poison Control: 1-800-222-1222", "https://beforethelightsgoout.github.io"].join('\n');
+        const lines = ["BEFORE THE LIGHTS GO OUT: OFFLINE QUICK REFERENCE", "The Lights Out Series · The Magic of V Creative Studios · January 2027 edition, updated Dec 26, 2026", "General information, not medical, legal or electrical advice. In an emergency, call 911.", "", "1. THE FIRST 60 MINUTES", "- Smell gas? Get out. Leave without touching switches or using flames, and call for help from outside. Otherwise use battery lights, not candles.", "- Look outside. Is the whole area dark? Check official alerts. Leave one light switched on so you know when power returns, and turn off or unplug the rest.", "- Check medical gear and CO alarms. See how long oxygen or CPAP backups will last. Keep insulin cool, never frozen, and follow its label. If you depend on powered medical equipment, arrange help or relocate early.", "- Shut the fridge and freezer. Tape them closed and start the food clock.", "- Fill clean containers with tap water only if your supply is safe. Close the water main only if your utility tells you to.", "- Turn on a weather radio and send one family text. Use low-power mode, but keep your phone on with emergency alerts enabled. Do not use airplane mode.", "- Know when to go. Follow evacuation orders right away. Leave early for fire, a suspected gas leak, rising water, violence, dangerous heat or cold, failing medical equipment, or not enough safe water.", "", "2. ANSWERS FROM THE BOOK", "", "EMERGENCY BLEACH WATER DISINFECTION (Section 2.2 & Appendix A)", "Boiling is best: a full rolling boil for 1 minute, or 3 minutes above 6,500 feet. If you can't boil, use plain, unscented 5% to 9% household bleach and follow the label's drinking-water directions first. Otherwise add 8 drops per gallon of clear water, or 16 drops if it is cloudy, colored or very cold. Stir and wait at least 30 minutes. Bleach does not reliably kill Cryptosporidium, so filter or boil surface water. None of this removes chemicals.", "", "ROOF RAINWATER AND FIRST-FLUSH DIVERTER (Section 2.1)", "Gallons = inches of rain × square feet of roof × 0.623. Run gutters into clean barrels. A first-flush diverter reduces roof debris, but it does not remove all harmful chemicals or germs, so treat the water before drinking it.", "", "FRIDGE & FREEZER SAFE HOURS (Section 1.4)", "Keep the doors shut. A closed refrigerator stays cold about 4 hours, a half-full freezer about 24 hours and a full one about 48. After 4 hours without power, throw out refrigerated perishables unless they stayed at 40°F or below. Cook or refreeze frozen food only if it still has ice crystals or is at 40°F or below. Never judge by smell or looks. When in doubt, throw it out.", "", "WHEN TO LEAVE HOME (Section 1.1)", "Follow evacuation orders immediately. Leave for a safe place if you're threatened by fire, a suspected gas leak, rising floodwater, violence, dangerous temperatures, medical equipment failure, or not enough safe water. Don't wait for it to become life-threatening. If you smell gas, get out without touching switches or using flames, and call for help from outside. Take supplies only if it doesn't slow you down.", "", "CARBON MONOXIDE ALARM (Section 3.5)", "If an alarm sounds or you suspect CO poisoning, get everyone outside immediately and call 911 from outside. Don't stop to investigate, turn off appliances or open windows. Don't go back in until emergency personnel say it's safe. Warning signs include headache, dizziness, weakness, upset stomach, vomiting, chest pain and confusion. Put battery CO alarms on every level and outside each sleeping area, and test them monthly.", "", "GENERATORS, GRILLS AND CARS (Sections 0.4, 3.4 & 4.6)", "Run a generator outdoors only, at least 20 feet from doors, windows and vents, with the exhaust pointed away. Never use a grill, charcoal or an outdoor camp stove indoors. Never run a car in a garage, even with the door open. Never plug a generator, inverter or EV into a wall outlet: it can kill a utility worker. House wiring needs a transfer switch installed by a qualified electrician.", "", "INDOOR HEATERS (Section 4.3)", "Use only heaters approved for indoor use and follow the manual, including its fresh-air opening. Keep 3 feet clear all around, run a CO alarm, and turn the heater off before you sleep. A heater's low-oxygen sensor is not a CO detector. Refuel kerosene heaters outdoors after they cool, with the specified fuel only. Never heat a room with an oven, grill or camp stove.", "", "WINTER TENT-IN-A-ROOM (Section 4.1)", "Pitch a small dome tent in the center of one room, drape wool blankets over it, and put cardboard and foam pads under everyone. Bubble wrap on damp window glass slows heat loss. Keep emergency exits clear. Never run a heater, stove or lantern inside the tent. A tent helps, but it can't guarantee a safe temperature, so relocate if the room gets dangerously cold. Shivering, confusion, slurred speech or drowsiness can mean hypothermia: get medical help.", "", "HEAT EXHAUSTION AND HEATSTROKE (Section 4.2)", "Heatstroke signs in the heat are confusion, slurred speech, staggering, seizures or fainting. Call 911 immediately and don't wait for a temperature reading. Cool the person fast with a cold-water bath if it's safe and you can keep their airway above water, or with cold wet cloths and fanning. Give nothing to drink. For heat exhaustion (heavy sweating, weakness, dizziness, nausea), move somewhere cool, loosen clothing, and give small sips only if fully alert. Get help if they vomit, get worse, or aren't better within an hour.", "", "ORAL REHYDRATION SOLUTION (ORS) (Section 5.1)", "Commercial ORS packets, mixed as directed, are best. The emergency homemade version is 1 liter of safe water + 6 level teaspoons of sugar + 1/2 level teaspoon of table salt, and nothing else. Measure carefully, because too much salt is dangerous. Give frequent small sips and discard what's left after 24 hours. Don't use loperamide with a fever or bloody stool, or for children without medical advice. Get urgent care for persistent vomiting, bloody stool, high fever or little urine. Call 911 for confusion, collapse or severe drowsiness.", "", "INSULIN WITHOUT A FRIDGE (Section 5.3)", "Follow your insulin's label first. Unopened insulin is ideally kept at 36°F to 46°F. In an emergency, the FDA says many insulin vials and cartridges can stay at 59°F to 86°F for up to 28 days. Write down the date it left the fridge. Keep it out of sun and heat and never let it freeze; don't use insulin that has frozen. A clay Zeer pot won't reach fridge temperature. Watch blood sugar closely and ask a pharmacist or doctor if you're unsure.", "", "WOUND CARE (Section 5.2)", "For life-threatening bleeding, call 911 and press hard without letting up. Rinse minor wounds gently with safe running water. Don't pour alcohol or peroxide into a deep wound. Cover with a clean nonstick dressing. Don't close deep, dirty, infected or bite wounds; get medical care. Spreading redness, red streaks, pus, worsening pain or fever may mean infection and need urgent care. Tetanus boosters are due every 10 years, or 5 years for a dirty or major wound.", "", "HAYBOX AND WONDERBAG COOKING, AND SPROUTS (Sections 3.3 & 3.6)", "An insulated cooker finishes a hot pot of food without more fuel. Follow a tested recipe and the cooker's directions, check the food with a thermometer, and hold it at 140°F or above. No fixed time guarantees safety. Use outdoor stoves outdoors only. For sprouts, use certified sprouting seed and rinse twice a day with treated water. Children, older adults, pregnant women and anyone with a weak immune system should not eat raw sprouts. Cooking them thoroughly is safer for everyone.", "", "TWO-BUCKET DRY TOILET (Section 2.3)", "Stop flushing if drains gurgle, sewage backs up, or the lift stations are down. Bucket 1 is urine only. Follow local guidance for disposal, and clean it with soap and water. NEVER add bleach: bleach plus urine makes toxic gas. Bucket 2 is solids only. Line it with a heavy contractor bag, cover each use with two cups of sawdust, peat moss, dry leaves or cool wood ash, and keep the lid on. Store sealed bags away from food, kids, animals and water until you can dispose of them as authorities direct. Wash hands every time.", "", "DOOR AND WINDOW SECURITY (Sections 0.5 & 6.2)", "If someone is trying to get in right now, stay inside and call 911. To prepare ahead: swap short strike-plate and hinge screws for manufacturer-approved structural screws, checking for hidden wiring and pipes. Add steel jamb reinforcers and shatter-resistant film on ground-floor glass. Whatever you add, every door and escape window must still open easily from inside. Plant thorny shrubs away from escape windows.", "", "SOLAR AND LIFEPO4 BATTERIES (Sections 0.4, 4.4 & 4.5)", "The book's basic setup is 400 to 800 watts of panels, a 30 to 60 amp MPPT charge controller, a 12.8V 200 to 400Ah LiFePO4 bank, and a 1,000 to 1,500 watt pure sine inverter, with rated wiring and fuses and qualified installation advice. Never charge a LiFePO4 battery below 32°F. Follow the maker's discharge limits. Turn the inverter off when idle. Tilt panels at your latitude in spring and fall, plus 15° in winter, minus 15° in summer. Shade on one cell can cut the whole string.", "", "WILD PLANTS AND MUSHROOMS (Section 3.8)", "If you aren't 100% certain what a plant is, don't eat it. Never eat wild mushrooms. Skip anything in the carrot and parsley family: hemlock can kill with one bite. Don't trust phone apps, or what animals eat, or a taste test. If you suspect poisoning, call Poison Control at 1-800-222-1222 right away without waiting for symptoms. Call 911 for collapse, a seizure or trouble breathing.", "", "WHEN THE POWER COMES BACK (Section 7.1)", "Follow your utility's instructions. Don't re-energize wet or damaged equipment. If lights look unusually dim or bright, shut off the main breaker if it's safe and call the utility. Unplug sensitive electronics. Once power is steady, turn circuits on a few minutes apart, essentials first. If an electric water heater was drained, refill it before switching its breaker on. Leave testing and repairs to a qualified electrician. Follow any boil-water notice until it's lifted.", "", "DON'T FALL FOR THE FEED: 8 VIRAL MYTHS (Chapters 0 to 5)", "(1) Open bathtubs are for flushing water, not drinking water. (2) Buried shipping containers buckle. (3) Bleach in your main line wrecks plumbing. (4) Boiling doesn't remove chemicals or metals. (5) A flowerpot over tealights doesn't heat a house. (6) The Universal Edibility Test can't prove a plant is safe. (7) An idling car can't power your house. (8) Fish antibiotics aren't approved or checked for people.", "", "JUNIOR FIELD AGENT RULES & WINDOW SIGNALS (Operation Lights Out)", "Kids save flashlight batteries, keep the fridge door shut, and never touch stoves, generators or downed wires. If something feels unsafe, find a grown-up or call 911. Window cards: Green means all clear, Yellow means a non-urgent need, Red means urgent help.", "", "3. FORMULAS", "- Water: at least 1 gallon per person per day, plus about 1 oz per pound of pet per day.", "- Rain: gallons = inches of rain x roof square feet x 0.623.", "- Power: watts = volts x amps. Divide AC watts by inverter efficiency for battery draw.", "", "4. WINDOW CARDS", "- GREEN: safe and OK.", "- YELLOW: non-urgent need.", "- RED: urgent. Call 911 and check on us.", "", "Poison Control: 1-800-222-1222", "https://beforethelightsgoout.github.io"].join('\n');
         triggerFileDownload('beforethelightsgoout-manual.txt', lines, 'text/plain;charset=utf-8');
         showToast('Downloaded plain-text backup: beforethelightsgoout-manual.txt');
       };
@@ -3246,6 +3454,8 @@
       /* -----------------------------------------------------------------------
          INITIALIZATION ON DOMCONTENTLOADED
       ----------------------------------------------------------------------- */
+      window.__btlgo = { BOOK_BRAIN, saveTimersState, tickOutageTimers };
+
       window.addEventListener('DOMContentLoaded', () => {
         const savedHeadlamp = safeGet(KEYS.HEADLAMP, 'false') === 'true';
         applyHeadlampState(savedHeadlamp);
@@ -3320,6 +3530,238 @@
         }
       });
     })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+    const $ = id => document.getElementById(id), B = window.__btlgo;
+    const get = (k, d) => { try { const v = localStorage.getItem('btlgo6_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+    const mem = {}; const set = (k, v) => { mem[k] = v; try { localStorage.setItem('btlgo6_' + k, JSON.stringify(v)); } catch (e) {} };
+    const load = (k, d) => k in mem ? mem[k] : (mem[k] = get(k, d));
+    const el = (t, p, ...c) => { const e = Object.assign(document.createElement(t), p || {}); e.append(...c); return e; };
+
+    /* ---------- VIEWS ---------- */
+    const VIEWS = ['home', 'now', 'ready', 'signal', 'book'];
+    function show() {
+      const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : 'home';
+      VIEWS.forEach(x => $('view-' + x).classList.toggle('active', x === v));
+      document.querySelectorAll('#main-nav a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+      document.body.classList.toggle('on-book', v === 'book'); $('three-addresses').style.display = v === 'home' ? '' : 'none';
+      window.scrollTo(0, 0); renderResume();
+    }
+    window.addEventListener('hashchange', show);
+
+    /* ---------- FIRST HOUR ---------- */
+    const STEPS = [
+      ['Is everyone safe?', "If you smell gas, get out. Don't touch switches or light anything, and call for help from outside. If everyone's fine, find a flashlight. Skip the candles."],
+      ['Look outside', "Is the whole street dark, or just you? If it's just you, it may be a breaker. Check official alerts. Leave one light switched on so you'll know when the power's back, and turn off or unplug the rest."],
+      ['Check medical gear and CO alarms', "See how long any oxygen or CPAP backup will last. Keep insulin cool, never frozen, and follow its label. If somebody depends on powered medical gear, line up help or go somewhere with power early."],
+      ['Shut the fridge and freezer', "Tape them closed so nobody peeks. I'll keep track of the hours for you.", 'food'],
+      ['Fill clean containers with tap water', "Only if your water is safe right now. Close the water main only if your utility tells you to."],
+      ['Get news and send one text', "Turn on a battery or hand-crank radio. Text one person in the family and ask them to tell the rest. Put your phone on low power, but leave it on, with emergency alerts on. Don't use airplane mode.", 'sms'],
+      ["Know when you'd leave", "If you're told to evacuate, go right away. Leave early for fire, a gas leak, rising water, violence, dangerous heat or cold, failing medical gear, or not enough safe water. Decide now where you'd go."]
+    ];
+    function renderStep(focus) {
+      const i = load('step', 0), n = STEPS.length, end = i >= n;
+      $('step-n').textContent = end ? 'All ' + n + ' done' : 'Step ' + (i + 1) + ' of ' + n;
+      $('step-bar').style.width = Math.round(Math.min(i, n) / n * 100) + '%';
+      $('step-title').textContent = end ? "That's the first hour" : STEPS[i][0];
+      $('step-body').textContent = end ? "You did the important part. Now keep the fridge shut, drink water, check on a neighbor, and save your battery. The rest of this page is here when you need it." : STEPS[i][1];
+      const x = $('step-extra'); x.replaceChildren();
+      if (!end && STEPS[i][2] === 'food') x.append(el('button', { type: 'button', className: 'big', textContent: 'Start the food clock', onclick: () => { setOut(Date.now()); $('food').scrollIntoView(); } }));
+      if (!end && STEPS[i][2] === 'sms') x.append(el('a', { className: 'big', href: $('sms-ok').getAttribute('href'), textContent: 'Text "We\'re okay"' }));
+      $('step-next').textContent = end ? 'Start over' : (i === n - 1 ? "Done. That's all of them" : "Done. What's next?");
+      $('step-back').style.display = i === 0 ? 'none' : '';
+      if (focus) $('steps').scrollIntoView({ block: 'start' });
+    }
+    $('step-next').onclick = () => { const i = load('step', 0); set('step', i >= STEPS.length ? 0 : i + 1); renderStep(true); };
+    $('step-back').onclick = () => { set('step', Math.max(0, load('step', 0) - 1)); renderStep(true); };
+
+    /* ---------- FOOD CLOCK (SHARES THE BOOK TIMERS) ---------- */
+    const HRS = { fridge: 4, half: 24, full: 48 };
+    function setOut(ms) {
+      set('out', ms); const s = {};
+      Object.keys(HRS).forEach(k => { s[k] = { endMs: ms + HRS[k] * 36e5, hours: HRS[k] }; });
+      B.saveTimersState(s); B.tickOutageTimers(); renderFood();
+    }
+    const when = ms => { const d = new Date(ms), t = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), days = Math.round((new Date(d).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 864e5); return t + (days === 0 ? ' today' : days === 1 ? ' tomorrow' : days === -1 ? ' yesterday' : ' ' + d.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' })); };
+    const span = ms => { const m = Math.max(0, Math.floor(ms / 6e4)), h = Math.floor(m / 60); return (h ? h + ' hr ' : '') + (m % 60) + ' min'; };
+    function renderFood() {
+      const o = load('out', null), ul = $('food-list'); ul.replaceChildren();
+      $('out-line').textContent = o ? 'Power went out at ' + when(o) + '. That was ' + span(Date.now() - o) + ' ago.' : '';
+      if (!o) return;
+      [['Fridge', 4, 'Throw out meat, milk, eggs and leftovers unless a thermometer shows 40°F or below.'], ['Freezer, half full', 24, 'Keep only food that still has ice crystals or is at 40°F or below.'], ['Freezer, full', 48, 'Keep only food that still has ice crystals or is at 40°F or below.']].forEach(([n, h, bad]) => {
+        const left = o + h * 36e5 - Date.now();
+        ul.append(el('li', {}, el('b', { textContent: n }), el('span', { className: left > 0 ? 't' : 't bad', textContent: left > 0 ? 'Good until about ' + when(o + h * 36e5) + ' if it stays shut. ' + span(left) + ' left.' : 'Time is up. ' + bad })));
+      });
+    }
+    $('out-now').onclick = () => setOut(Date.now());
+    $('out-set').onclick = () => {
+      const t = $('out-time').value; if (!t) { $('out-line').textContent = 'Pick a time first.'; return; }
+      const d = new Date(); d.setDate(d.getDate() - Number($('out-day').value)); const p = t.split(':'); d.setHours(+p[0], +p[1], 0, 0);
+      if (d > Date.now()) { $('out-line').textContent = "That time hasn't happened yet. Did you mean yesterday?"; return; }
+      setOut(d.getTime());
+    };
+    function renderResume() {
+      const o = load('out', null); $('resume').classList.toggle('show', !!o); if (!o) return;
+      $('resume-title').textContent = "Your power's been out " + span(Date.now() - o);
+      const left = o + 4 * 36e5 - Date.now();
+      $('resume-food').textContent = left > 0 ? 'The fridge is good until about ' + when(o + 4 * 36e5) + ' if it stays shut.' : 'The 4 hours on the fridge are up. Check the food list before you eat from it.';
+    }
+    const brain = id => (B.BOOK_BRAIN.find(x => x.id === id) || {}).answer || '';
+    $('power-back').onclick = () => {
+      set('out', null); set('step', 0); B.saveTimersState({}); ['fridge', 'half', 'full'].forEach(k => window.resetOutageTimer(k, HRS[k]));
+      renderFood(); renderStep(); const b = $('back-text'); b.hidden = false; b.replaceChildren(el('h2', { textContent: 'Good. Go slow.' }), el('p', { textContent: brain('day-91-return') }));
+    };
+    [['Carbon monoxide alarm, or everyone has a headache', 'co-alarm'], ['Should we leave?', 'when-to-leave'], ['Is the water safe to drink?', 'bleach-dosing'], ["It's freezing in here", 'winter-tent'], ['Running a heater', 'heating'], ["It's dangerously hot", 'heat-illness'], ['Running a generator, grill or car', 'generator'], ['Insulin with no fridge', 'insulin-cooling'], ['A cut or bad bleeding', 'wounds'], ['Throwing up or diarrhea', 'who-ors'], ["The toilet won't flush", 'sanitation-buckets']].forEach(([t, id]) => $('help-list').append(el('details', {}, el('summary', { textContent: t }), el('p', { textContent: brain(id) }))));
+
+    /* ---------- GET READY ---------- */
+    const OPTS = [['med', 'Medical gear that plugs in'], ['ins', 'Insulin or other cold medicine'], ['baby', 'A baby'], ['apt', 'Apartment or high-rise'], ['well', 'Water from a well'], ['gen', 'We own a generator'], ['car', 'We have a car']];
+    const house = () => load('house', { a: 2, k: 0, p: 0, d: 3, o: [] });
+    const PLAN = h => {
+      const has = k => h.o.includes(k), ppl = h.a + h.k, gal = Math.ceil(ppl * h.d + h.p * h.d / 128), pl = ppl === 1 ? '1 person' : ppl + ' people', dn = h.d === 7 ? 'a week' : h.d === 14 ? '2 weeks' : h.d + ' days';
+      return [
+        ['Tonight, about ten minutes', [
+          ['save', "Save this page to your phone's home screen."],
+          ['light', 'Put a flashlight where you can find it in the dark. Check that it works.'],
+          ['co', 'Press the test button on your smoke and CO alarms.'],
+          ['relay', "Pick one person out of town everybody will text. Write the number on paper."],
+          ['bank', "Plug in a battery pack for your phone, if you've got one."],
+          has('car') && ['tank', 'Start keeping the gas tank at least half full.'],
+          has('med') && ['medplan', "Look up how long your medical gear runs on its battery. Ask your doctor what to do if it runs out."],
+          has('apt') && ['stairs', "Walk the stairs once. Elevators may stop, and the water may stop too."]
+        ]],
+        ['This week', [
+          ['water', 'Store ' + gal + ' gallon' + (gal === 1 ? '' : 's') + ' of drinking water. That\'s ' + dn + ' for ' + pl + (h.p ? ' and your pets' : '') + '.' + (has('well') ? ' Your well pump stops when the power does, so store extra for flushing and washing.' : '')],
+          ['food', 'Set aside ' + dn + " of food you like that doesn't need cooking, and a manual can opener."],
+          ['head', ppl > 1 ? 'Get a headlamp for each person, and spare batteries that fit them.' : 'Get a headlamp, and spare batteries that fit it.'],
+          ['radio', 'Get a weather radio that runs on batteries or a hand crank.'],
+          ['cash', "Put away small bills. Card readers won't work."],
+          ['meds', 'Ask your pharmacist about keeping extra of the medicine you need.'],
+          ['valves', "Find your breaker box and water shutoff. Shut off gas only if you smell it or you're told to. The gas company has to turn it back on."],
+          ['coall', 'Put battery CO alarms on every level and outside each sleeping area.'],
+          has('ins') && ['cooler', "Get a small cooler and cold packs. Keep insulin cool, and never let it freeze."],
+          has('med') && ['utility', 'Call your power company and ask if they keep a medical needs list. Pick a place with power you could go.'],
+          has('baby') && ['babyk', 'Store formula, diapers and wipes for ' + dn + ', plus extra safe water for bottles.'],
+          h.p > 0 && ['petf', 'Set aside ' + dn + ' of pet food, any medicine, and a leash or carrier.'],
+          has('gen') && ['gen1', 'Mark a spot for the generator outdoors, at least 20 feet from doors, windows and vents.']
+        ]],
+        ['This month', [
+          ['bleach', 'Get plain, unscented 5% to 9% bleach and a dropper for treating water.'],
+          ['neigh', 'Talk to one neighbor. Agree to check on each other.'],
+          ['stove', 'Get a camp stove and fuel. Outdoor use only.'],
+          ['bucket', 'Put together a two-bucket toilet: two buckets, a lid, heavy bags, and sawdust or peat moss.'],
+          ['aid', 'Put together a first aid kit, and learn hands-only CPR.'],
+          ['paper', 'Print this list and your family card. Phones die.'],
+          ['drill', 'Do the one-hour practice blackout below.'],
+          has('gen') && ['gen2', 'Have an electrician put in a transfer switch. Never plug a generator into a wall outlet.']
+        ]]
+      ].map(([t, l]) => [t, l.filter(Boolean)]);
+    };
+    const tick = (key, id, text, after) => {
+      const d = load(key, {}), c = el('input', { type: 'checkbox', checked: !!d[id] }), l = el('label', { className: 'tick' + (d[id] ? ' done' : '') }, c, el('span', { textContent: text }));
+      c.onchange = () => { const s = Object.assign({}, load(key, {})); if (c.checked) s[id] = 1; else delete s[id]; set(key, s); l.classList.toggle('done', c.checked); after && after(); }; return l;
+    };
+    function countPlan() {
+      const d = load('done', {}), all = PLAN(house()).flatMap(x => x[1]), n = all.filter(x => d[x[0]]).length;
+      $('plan-count').textContent = n === 0 ? all.length + ' things. Start with the first one.' : n === all.length ? "All " + n + ' done. You\'re in better shape than most of the street.' : n + ' of ' + all.length + ' done.';
+      $('plan-bar').style.width = Math.round(n / all.length * 100) + '%';
+    }
+    function renderPlan() { const w = $('plan-list'); w.replaceChildren(); PLAN(house()).forEach(([t, l]) => { w.append(el('h3', { textContent: t, style: 'margin-top:1.1rem;font-size:1.15rem;' })); l.forEach(x => w.append(tick('done', x[0], x[1], countPlan))); }); countPlan(); }
+    function initHouse() {
+      const h = house(), num = (id, m) => Math.min(m, Math.max(0, Math.floor(Number($(id).value) || 0)));
+      $('h-adults').value = h.a; $('h-kids').value = h.k; $('h-pets').value = h.p; $('h-days').value = String(h.d);
+      $('h-opts').replaceChildren(...OPTS.map(([k, t]) => { const c = el('input', { type: 'checkbox', checked: h.o.includes(k) }); c.dataset.k = k; return el('label', {}, c, ' ' + t); }));
+      const upd = () => { const a = num('h-adults', 30), k = num('h-kids', 30); set('house', { a: a + k ? a : 1, k, p: num('h-pets', 2000), d: Number($('h-days').value), o: [...$('h-opts').querySelectorAll('input:checked')].map(c => c.dataset.k) }); renderPlan(); };
+      ['h-adults', 'h-kids', 'h-pets', 'h-days'].forEach(i => { $(i).oninput = upd; }); $('h-opts').onchange = upd;
+    }
+    const DRILL = [['d1', 'Find a light without using your phone.'], ['d2', 'Find the breaker box and the water shutoff.'], ['d3', 'Make a snack without power and without opening the fridge.'], ['d4', "Say out loud who you'd text, and where you'd meet."], ['d5', 'Turn on the radio and find a station.'], ['d6', 'Flash SOS from the Signal page and see if someone across the room can read it.']];
+    function pracTick() { const s = load('prac', null), c = $('prac-clock'); if (!s) { c.textContent = '60:00'; $('prac-btn').textContent = 'Start the hour'; return; } const left = s + 36e5 - Date.now(); if (left <= 0) { c.textContent = 'You did it.'; $('prac-btn').textContent = 'Do it again'; return; } c.textContent = String(Math.floor(left / 6e4)).padStart(2, '0') + ':' + String(Math.floor(left / 1e3) % 60).padStart(2, '0'); $('prac-btn').textContent = 'Stop early'; }
+    $('prac-btn').onclick = () => { const s = load('prac', null); set('prac', s && s + 36e5 > Date.now() ? null : Date.now()); pracTick(); };
+    document.querySelectorAll('[data-print]').forEach(b => { b.onclick = () => { const t = $(b.dataset.print); document.body.classList.add('print-one'); t.classList.add('print-me'); window.print(); setTimeout(() => { document.body.classList.remove('print-one'); t.classList.remove('print-me'); }, 500); }; });
+
+    /* ---------- SOUND ---------- */
+    let AC = null; const audio = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) {} return AC; };
+    function tone(freq, ms, type, vol) { const c = AC; if (!c) return; const o = c.createOscillator(), g = c.createGain(), t = c.currentTime, e = t + ms / 1e3; o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.setValueAtTime(vol, Math.max(t + .009, e - .012)); g.gain.linearRampToValueAtTime(0, e); o.connect(g).connect(c.destination); o.start(t); o.stop(e + .02); }
+
+    /* ---------- FULL SCREEN SIGNAL. 200 ms units and up keep it under 3 flashes a second. ---------- */
+    const MORSE = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..', 0: '-----', 1: '.----', 2: '..---', 3: '...--', 4: '....-', 5: '.....', 6: '-....', 7: '--...', 8: '---..', 9: '----.', '.': '.-.-.-', ',': '--..--', '?': '..--..', '/': '-..-.', '-': '-....-', "'": '.----.', '!': '-.-.--', ':': '---...', '@': '.--.-.' };
+    const clean = t => t.toUpperCase().normalize('NFD').replace(/[\u2018\u2019]/g, "'").replace(/[^A-Z0-9.,?\/'!:@\- ]/g, '').replace(/ +/g, ' ').trim();
+    const code = t => clean(t).split(' ').map(w => [...w].map(c => MORSE[c]).join(' ')).join(' / ');
+    function sequence(text, solid) {
+      if (solid) { const q = [1, 1, 1, 3, 3, 3, 1, 1, 1]; return q.flatMap((n, i) => [[1, n, i < 3 ? 0 : i < 6 ? 1 : 2], [0, i === 8 ? 7 : 1, i < 3 ? 0 : i < 6 ? 1 : 2]]); }
+      const out = [], t = clean(text);
+      [...t].forEach((c, i) => { if (c === ' ') { out[out.length - 1][1] = 7; return; } [...MORSE[c]].forEach(s => out.push([1, s === '.' ? 1 : 3, i], [0, 1, i])); out[out.length - 1][1] = 3; });
+      if (out.length) out[out.length - 1][1] = 14; return out;
+    }
+    let run = 0, timer = 0, stream = null, track = null, wake = null, back = null;
+    const F = $('full'), say = t => { $('sig-status').textContent = t; };
+    function dropCam() { if (track) { try { track.applyConstraints({ advanced: [{ torch: false }] }).catch(() => {}); } catch (e) {} } if (stream) stream.getTracks().forEach(t => t.stop()); stream = track = null; }
+    async function torch(id) {
+      const md = navigator.mediaDevices; if (!md || !md.getUserMedia) return false;
+      const go = async video => { const s = await md.getUserMedia({ video, audio: false }), t = s.getVideoTracks()[0], c = t && t.getCapabilities ? t.getCapabilities() : {}; if (id !== run || !c.torch) { s.getTracks().forEach(x => x.stop()); return false; } stream = s; track = t; return true; };
+      if (await go({ facingMode: { ideal: 'environment' } })) return true;
+      for (const c of (await md.enumerateDevices()).filter(d => d.kind === 'videoinput' && !/front/i.test(d.label)).slice(0, 4)) { if (id !== run) return false; try { if (await go({ deviceId: { exact: c.deviceId } })) return true; } catch (e) {} }
+      return false;
+    }
+    function open(cls) { back = document.activeElement; F.className = 'show ' + (cls || ''); $('full-stop').focus(); const id = run; try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { if (id === run && F.classList.contains('show')) wake = w; else w.release(); }).catch(() => {}); } catch (e) {} }
+    function stop() { run++; clearTimeout(timer); dropCam(); if (wake) { try { wake.release().catch(() => {}); } catch (e) {} wake = null; } const was = F.classList.contains('show'); F.className = ''; $('full-text').textContent = ''; $('full-msg').textContent = ''; if (was && back) back.focus(); }
+    async function flash(text, unit, solid) {
+      const seq = sequence(text, solid), t = solid ? 'SOS' : clean(text); if (!seq.length) return say('Type a message first.'), $('m-text').focus();
+      stop(); const id = ++run, snd = $('use-sound').checked; if (snd) audio(); say('');
+      if ($('use-torch').checked) {
+        say('Turning on the flashlight...'); let ok = false, no = false; try { ok = await torch(id); } catch (e) { no = e && e.name === 'NotAllowedError'; }
+        if (id !== run) return; say(ok ? '' : (no ? 'The camera was turned down, so only the screen will flash.' : "This phone won't let a web page use the flashlight, so only the screen will flash."));
+        if (!ok) window.showToast($('sig-status').textContent);
+      }
+      open(); let k = 0, last = -1;
+      const step = () => {
+        if (id !== run) return; const [on, n, i] = seq[k++ % seq.length];
+        F.classList.toggle('lit', !!on); if (track) { try { track.applyConstraints({ advanced: [{ torch: !!on }] }).catch(() => {}); } catch (e) {} } if (on && snd) tone(750, n * unit, 'sine', .8);
+        if (i !== last) { last = i; $('full-msg').replaceChildren(t.slice(0, i), el('mark', { textContent: t[i] }), t.slice(i + 1)); }
+        timer = setTimeout(step, n * unit);
+      }; step();
+    }
+    function fit() { const b = $('full-text'); let lo = 20, hi = 700; while (hi - lo > 2) { const m = (lo + hi) >> 1; b.style.fontSize = m + 'px'; b.scrollHeight <= b.clientHeight && b.scrollWidth <= b.clientWidth ? lo = m : hi = m; } b.style.fontSize = lo + 'px'; }
+    function sign(t) { t = t.trim(); if (!t) t = 'HELP'; stop(); run++; open('sign'); $('full-text').innerHTML = ''; $('full-text').append(el('span', { textContent: t })); fit(); }
+    window.addEventListener('resize', () => { if (F.classList.contains('sign')) fit(); });
+    $('full-stop').onclick = stop;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { stop(); whistle(false); cpr(false); } });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && F.classList.contains('show')) { stop(); say('It stopped because you left this page. Start it again when you\'re ready.'); } });
+    document.querySelectorAll('[data-lamp]').forEach(b => { b.onclick = () => { stop(); run++; open('lamp-' + b.dataset.lamp); }; });
+    $('sos-go').onclick = () => flash('SOS', 300, true);
+    $('m-go').onclick = () => flash($('m-text').value, Number($('m-speed').value), false);
+    $('s-go').onclick = () => sign($('s-text').value);
+    function info() { const t = $('m-text').value, c = clean(t), secs = c ? Math.round(sequence(t).reduce((a, x) => a + x[1], 0) * Number($('m-speed').value) / 1e3) : 0; $('morse-view').textContent = c ? code(t).replace(/\./g, '•').replace(/-/g, '—') : ''; $('m-info').textContent = c ? 'Takes about ' + secs + ' seconds, then repeats.' : (t.trim() ? 'Morse code only has letters, numbers and basic punctuation.' : ''); }
+    $('m-text').oninput = $('m-speed').onchange = info;
+    const chips = (box, list, inp, after) => $(box).replaceChildren(...list.map(t => el('button', { type: 'button', textContent: t, onclick: () => { $(inp).value = t; after && after(); } })));
+
+    /* ---------- WHISTLE, CPR BEAT, LOCATION ---------- */
+    let wt = 0, ct = 0;
+    function whistle(on) { clearTimeout(wt); wt = 0; $('whistle-btn').textContent = on ? 'Stop the whistle' : 'Start the whistle'; if (!on) return; audio(); let n = 0; const b = () => { [2900, 3150].forEach(f => tone(f, 1000, 'square', .5)); n++; wt = setTimeout(b, n % 3 ? 1500 : 11000); }; b(); }
+    $('whistle-btn').onclick = () => whistle(!wt);
+    function cpr(on) { clearTimeout(ct); ct = 0; $('cpr-btn').textContent = on ? 'Stop the beat' : 'Start the beat'; $('cpr-dot').classList.remove('on'); if (!on) return; audio(); let next = performance.now(); const b = () => { tone(880, 70, 'square', .6); $('cpr-dot').classList.add('on'); setTimeout(() => $('cpr-dot').classList.remove('on'), 160); next += 6e4 / 110; ct = setTimeout(b, Math.max(0, next - performance.now())); }; b(); }
+    $('cpr-btn').onclick = () => cpr(!ct);
+    window.addEventListener('hashchange', () => { whistle(false); cpr(false); stop(); });
+    $('loc-btn').onclick = () => {
+      const o = $('loc-out'), a = $('loc-acts'); a.replaceChildren(); if (!navigator.geolocation) { o.textContent = "This phone won't share its location with a web page."; return; }
+      o.textContent = 'Looking...';
+      navigator.geolocation.getCurrentPosition(p => {
+        const la = p.coords.latitude.toFixed(5), lo = p.coords.longitude.toFixed(5), ft = Math.round(p.coords.accuracy * 3.281), m = "I'm at " + la + ', ' + lo + ' (within about ' + ft + ' feet). Map: https://maps.google.com/?q=' + la + ',' + lo;
+        o.innerHTML = ''; o.append(el('strong', { textContent: la + ', ' + lo, style: 'font-size:1.4rem;' }), ' within about ' + ft + ' feet. You can read these numbers to 911.');
+        a.append(el('a', { className: 'big go', href: 'sms:?&body=' + encodeURIComponent(m), textContent: 'Text my location' }), el('button', { type: 'button', className: 'big', textContent: 'Copy it', onclick: () => window.copyText(m) }));
+      }, e => { o.textContent = e.code === 1 ? 'Location is turned off for this page. You can turn it on in your browser settings.' : "I couldn't find you. Go outside or near a window and try again."; }, { enableHighAccuracy: true, timeout: 60000, maximumAge: 60000 });
+    };
+
+    /* ---------- START ---------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      chips('m-chips', ['SOS', 'NEED WATER', 'NEED DOCTOR', 'WE ARE OK'], 'm-text', info); chips('s-chips', ['HELP', 'NEED A DOCTOR', 'NEED WATER', "WE'RE OKAY"], 's-text');
+      $('use-torch').checked = false; $('use-sound').checked = false; F.className = ''; $('back-text').hidden = true; document.querySelectorAll('.v6 details').forEach(d => { d.open = false; });
+      initHouse(); renderPlan(); renderStep(); renderFood(); info(); $('prac-list').replaceChildren(...DRILL.map(x => tick('drill', x[0], x[1]))); $('prac-note').value = load('note', ''); $('prac-note').oninput = e => set('note', e.target.value); pracTick(); show();
+      setInterval(() => { pracTick(); }, 1000); setInterval(() => { renderFood(); renderResume(); }, 30000);
+      const pill = $('offline-status-pill'), line = () => { if (/Saved/.test(pill.textContent)) $('save-line').textContent = "This page is saved in your browser, and it'll work without internet."; }; new MutationObserver(line).observe(pill, { childList: true }); line();
+    });
+  })();
   </script>
 </body>
 </html>
