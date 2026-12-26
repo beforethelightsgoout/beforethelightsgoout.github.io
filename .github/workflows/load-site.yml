@@ -1,0 +1,22 @@
+name: Load site files
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/load-site.yml']
+permissions:
+  contents: write
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch, verify and commit the site
+        run: |
+          curl -fsSL -o /tmp/site.zip 'https://drive.google.com/uc?export=download&id=1g3ppO0SaTtobRqAb5cJyeJsqYXBs6Qx9'
+          echo 'db782bd6db601ed4e6f3bb2defc12a45f00bf8b4929e9e5032c1a735cfa3b003  /tmp/site.zip' | sha256sum -c -
+          unzip -o /tmp/site.zip -d .
+          git config user.name 'beforethelightsgoout'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Add website files'
+          git push
