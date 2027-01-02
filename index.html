@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Official offline-first companion field portal for The Lights Out Series by The Magic of V Creative Studios — blackout calculators, live outage timers, and field checklists." />
+  <meta name="description" content="Official offline-first companion field portal for The Lights Out Series by The Magic of V Creative Studios, blackout calculators, live outage timers, and field checklists." />
   <meta property="og:title" content="Before the Lights Go Out | The Lights Out Series" />
-  <meta property="og:description" content="Official offline-first companion field portal for The Lights Out Series by The Magic of V Creative Studios — blackout calculators, live outage timers, and field checklists." />
+  <meta property="og:description" content="Official offline-first companion field portal for The Lights Out Series by The Magic of V Creative Studios, blackout calculators, live outage timers, and field checklists." />
   <meta name="theme-color" content="#f6f3eb" id="meta-theme-color" />
   <title>Before the Lights Go Out | The Lights Out Series</title>
   <link rel="canonical" href="https://beforethelightsgoout.github.io/">
@@ -1128,6 +1128,8 @@
       <a class="door ready" href="#ready"><b>Not yet. Help me get ready</b><span>A short list for your household. The first part takes about ten minutes.</span></a>
     </div>
     <a class="door signal" href="#signal"><b>I need to signal somebody</b><span>Flash a message, sound a whistle, hold up a sign, or text where you are.</span></a>
+    <a class="door signal" href="pocket-kit/"><b>Blackout Pocket Kit</b><span>Family cards, supplies, chores, a journal and games. It works with no internet.</span></a>
+      <a class="door signal" href="#offline-library"><b>Build your offline library</b><span>Put Wikipedia, repair guides and maps on a thumb drive, free, while the internet still works.</span></a>
     <div class="call"><p><strong>Is someone in danger?</strong> Call first. This page can wait.</p><a href="tel:911">Call 911</a></div>
     <section class="block">
       <h2>Keep this on your phone</h2>
@@ -1240,6 +1242,93 @@
       <button type="button" class="big go" id="prac-btn">Start the hour</button>
       <div id="prac-list"></div>
       <label for="prac-note" style="margin-top:1rem;">What did you wish you had?</label><textarea id="prac-note" rows="3" placeholder="Batteries that fit. A can opener. The breaker box."></textarea>
+    </section>
+    <section class="panel" id="offline-library" aria-labelledby="offlib-title">
+<style>
+    #offline-library { scroll-margin-top:6rem; line-height:1.6; }
+    #offline-library li { margin:.45rem 0; }
+    #offline-library ul { padding-left:1.2rem; }
+    #offline-library li a { overflow-wrap:anywhere; }
+    #offline-library table { width:100%; border-collapse:collapse; margin:.75rem 0; font-size:1rem; }
+    #offline-library th, #offline-library td { text-align:left; vertical-align:top; padding:.5rem .4rem; border-bottom:1px solid var(--border-hairline); }
+    #offline-library .offlib-box { border:2px solid var(--border-strong); border-left-width:8px; border-radius:10px; padding:.9rem 1rem; margin:1rem 0; }
+    </style>
+
+<h2 id="offlib-title">Build your offline library</h2>
+<p>When the internet goes, so does every answer you were planning to look up. You can keep a good chunk of it on a thumb drive, for free. Do it now, while the downloads still work.</p>
+<p><strong>This is a bonus, not the plan.</strong> Electronics fail and batteries die. Your waterproof paper Grab Binder comes first (Section 0.5 in the book). If you only have time for one of them, do the binder.</p>
+
+<div class="offlib-box" role="note">
+<h3 style="margin-top:0">Don't trust a wiki with your life</h3>
+<p>Almost anyone can write or edit a wiki page or a Q&amp;A answer. That's fine for a bicycle chain, a radio frequency or a flatbread recipe.</p>
+<p><strong>Don't use them for medical treatment, wild plant identification, or canning and preserving food.</strong> A wrong answer there can kill somebody. That includes the medical wiki in the Kiwix library.</p>
+<ul>
+<li><strong>Medical:</strong> call 911 or your doctor if you can. Otherwise use CDC guidance and your own doctor's written instructions.</li>
+<li><strong>Canning:</strong> use the National Center for Home Food Preservation.</li>
+<li><strong>Wild plants:</strong> use a printed regional field guide. If you aren't certain, don't eat it.</li>
+</ul>
+</div>
+
+<details><summary>1. Get a drive</summary>
+<ul>
+<li><strong>The drive:</strong> a USB thumb drive or microSD card, 64GB to 256GB. Get the 256GB if you want Wikipedia with pictures.</li>
+<li><strong>The adapter:</strong> a USB-C reader that fits your laptop or phone. Plug it in once today and make sure the drive shows up.</li>
+<li><strong>The format:</strong> exFAT. Many drives come set to FAT32, which can't hold a file bigger than 4GB, and some of these are. Reformatting erases the drive, so do it while it's empty.</li>
+<li><strong>A 2TB SSD:</strong> only if you're saving a lot of repair videos. Keep those at 720p or lower. Nobody needs to see a faucet washer in 4K.</li>
+</ul>
+</details>
+<details><summary>2. Get the reader</summary>
+<p>Kiwix is a free, open-source reader. It opens big packed files, called ZIM files, with no internet.</p>
+<ul>
+<li><strong>Windows:</strong> download the <a href="https://download.kiwix.org/release/kiwix-desktop/kiwix-desktop_windows_x64.zip">portable Kiwix zip</a>, unzip it onto the drive, and run it from there. Nothing to install.</li>
+<li><strong>Mac, Linux, iPhone, Android:</strong> get the right version from the <a href="https://get.kiwix.org/en/solutions/applications/kiwix-reader/">Kiwix reader page</a>. The Windows copy on your drive won't run on these, so install the app before you need it.</li>
+</ul>
+</details>
+<details><summary>3. Load the shelf</summary>
+<p>Everything in this table is in the <a href="https://browse.library.kiwix.org/#lang=eng">Kiwix library</a>. Sizes are from January 2, 2027, rounded up. They grow.</p>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Good for</th><th scope="col">Size</th></tr></thead>
+<tbody>
+<tr><td><a href="https://browse.library.kiwix.org/#lang=eng&amp;category=wikipedia&amp;q=encyclopedia">English Wikipedia</a></td><td>How things work, radio basics, history</td><td>130GB with pictures<br>53GB without<br>15GB, intros only</td></tr>
+<tr><td><a href="https://browse.library.kiwix.org/#lang=eng&amp;q=wikibooks">Wikibooks</a></td><td>Everyday recipes, ratios, textbooks</td><td>5GB</td></tr>
+<tr><td><a href="https://browse.library.kiwix.org/#lang=eng&amp;q=ifixit">iFixit</a></td><td>Step-by-step repair guides with photos</td><td>5GB</td></tr>
+<tr><td><a href="https://browse.library.kiwix.org/#lang=eng&amp;category=stack_exchange&amp;q=gardening">Gardening Q&amp;A</a></td><td>Soil, pests, what's wrong with the tomatoes</td><td>1GB</td></tr>
+<tr><td><a href="https://browse.library.kiwix.org/#lang=eng&amp;category=stack_exchange&amp;q=engineering">Engineering Q&amp;A</a></td><td>Materials, loads, mechanical questions</td><td>Under 1GB</td></tr>
+<tr><td><a href="https://browse.library.kiwix.org/#lang=eng&amp;category=stack_exchange&amp;q=bicycles">Bicycles Q&amp;A</a></td><td>Keeping your backup car rolling</td><td>Under 1GB</td></tr>
+</tbody>
+</table>
+<p><strong>What fits:</strong> a 64GB drive holds the intros-only Wikipedia and everything else in the table. A 128GB drive holds the no-pictures Wikipedia and the rest. The version with pictures needs the 256GB.</p>
+</details>
+<details><summary>4. Add your own papers</summary>
+<ul>
+<li><strong>Your manuals.</strong> Save a PDF for everything you own that could break: stove, water heater, furnace, generator, battery bank, inverter, car. Search the maker's site by model number. This is the most useful folder on the drive, and nobody else can make it for you.</li>
+<li><strong>Local topographic maps.</strong> Free from <a href="https://ngmdb.usgs.gov/topoview/">USGS topoView</a>. Get your own area and the ones around it.</li>
+<li><strong>How to read them.</strong> Save the <a href="https://www.usgs.gov/media/files/us-topo-map-symbols">US Topo map symbols PDF</a> too.</li>
+<li><strong>A US highway map.</strong> The Federal Highway Administration has free <a href="https://www.fhwa.dot.gov/planning/national_highway_system/nhs_maps/">National Highway System maps</a> by state. Keep a paper road atlas in the car anyway.</li>
+<li><strong>The Blackout Pocket Kit.</strong> <a href="pocket-kit/Blackout-Pocket-Kit.html" download>Download Blackout-Pocket-Kit.html</a> and drop it on the same drive. It's one file, and it opens in a computer's browser with no internet. It won't run from the Files app on an iPhone, so use the <a href="pocket-kit/">web version</a> there.</li>
+</ul>
+</details>
+<details><summary>5. Add sources you can trust</summary>
+<ul>
+<li><a href="https://nchfp.uga.edu/resources/category/usda-guide">USDA Complete Guide to Home Canning</a>, from the National Center for Home Food Preservation. Tested recipes and times. Save all eight PDFs.</li>
+<li><a href="https://www.sare.org/resources/building-soils-for-better-crops/">Building Soils for Better Crops</a>, a free PDF from SARE, the sustainable farming program funded by USDA. There are <a href="https://www.sare.org/books">more SARE books here</a>.</li>
+<li><a href="https://www.nifa.usda.gov/grants/land-grant-university-website-directory">USDA's land-grant university directory</a>. Find your state's school, then save its extension guides for your climate.</li>
+<li><a href="https://www.govinfo.gov/">GovInfo</a>, official federal publications, free to download.</li>
+<li><a href="https://www.cdc.gov/">CDC</a>. Print or save its emergency pages on safe water, food and carbon monoxide.</li>
+</ul>
+</details>
+<details><summary>6. Try the drive before you Google it</summary>
+<p>For one week, every time you reach for a search engine, try the drive first. You'll learn how to use it, and you'll find out what's missing while you can still download it. Then turn off the Wi-Fi and open everything once. A backup you've never opened is a rumor.</p>
+<p>Plug it in and refresh it twice a year.</p>
+</details>
+<details><summary>7. When the power's out</summary>
+<ul>
+<li><strong>Watch the battery.</strong> A laptop draws about 50 watts. A phone takes far less. Look up what you need, write it down, and shut the laptop. Then shut off the inverter, because it drains the battery just sitting there (Sections 0.4 and 4.5).</li>
+<li><strong>Watch the windows.</strong> A screen is a bright light. After dark, do your lookups inside a blacked-out room (Sections 1.6 and 6.1).</li>
+<li><strong>Put the good stuff on paper.</strong> If you've looked something up twice, it belongs in the Grab Binder.</li>
+</ul>
+</details>
+<p class="fine" style="margin-top:1rem;">The maps, farm schools and food guides here are for the US. Somewhere else? Use your own country's mapping and food safety agencies. Links checked January 2, 2027.</p>
     </section>
   </div></main>
 
@@ -1368,7 +1457,7 @@
             <span class="badge badge-slate">Coming soon · Ages 7-10</span>
             <h2 style="margin-top:0.45rem; font-size:1.38rem;">Operation Lights Out</h2>
             <p style="font-size:0.92rem;">
-              Designed for kids and families to practice blackout readiness together—featuring the Cold-Air Trap, Caesar cipher wheel, Morse code flashlight beacon, Silent Window Signal cards, and the Junior Field Agent Oath.
+              Designed for kids and families to practice blackout readiness together, featuring the Cold-Air Trap, Caesar cipher wheel, Morse code flashlight beacon, Silent Window Signal cards, and the Junior Field Agent Oath.
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:0.38rem;">
               <span class="badge">Caesar Cipher</span>
@@ -1455,12 +1544,12 @@
         </div>
       <div aria-label="Inside the Manual" style="margin-top:1.25rem;">
         <div class="grid-3">
-          <img class="book-art" src="images/blackout-manual-ch2.webp" alt="Chapter 2: WEEKS 1 TO 2 — WATER, SANITATION &amp; KEEPING THE HOUSE CLEAN illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
-          <img class="book-art" src="images/blackout-manual-ch3.webp" alt="Chapter 3: WEEKS 3 TO 4 — COOKING, FUEL &amp; PANTRY RHYTHM illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
-          <img class="book-art" src="images/blackout-manual-ch4.webp" alt="Chapter 4: MONTH 2 (DAYS 31–60) — SHELTER, CLIMATE &amp; POWER LOOPS illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
-          <img class="book-art" src="images/blackout-manual-ch5.webp" alt="Chapter 5: MONTH 2 (DAYS 31–60) — FIELD MEDICINE, STRESS &amp; MORALE illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
-          <img class="book-art" src="images/blackout-manual-ch6.webp" alt="Chapter 6: MONTH 3 (DAYS 61–90) — SECURITY, NEIGHBORS &amp; BARTER illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
-          <img class="book-art" src="images/blackout-manual-ch7.webp" alt="Chapter 7: DAY 91 &amp; BEYOND — WHEN THE LIGHTS COME BACK ON illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
+          <img class="book-art" src="images/blackout-manual-ch2.webp" alt="Chapter 2: WEEKS 1 TO 2: WATER, SANITATION &amp; KEEPING THE HOUSE CLEAN illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
+          <img class="book-art" src="images/blackout-manual-ch3.webp" alt="Chapter 3: WEEKS 3 TO 4: COOKING, FUEL &amp; PANTRY RHYTHM illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
+          <img class="book-art" src="images/blackout-manual-ch4.webp" alt="Chapter 4: MONTH 2 (DAYS 31 TO 60): SHELTER, CLIMATE &amp; POWER LOOPS illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
+          <img class="book-art" src="images/blackout-manual-ch5.webp" alt="Chapter 5: MONTH 2 (DAYS 31 TO 60): FIELD MEDICINE, STRESS &amp; MORALE illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
+          <img class="book-art" src="images/blackout-manual-ch6.webp" alt="Chapter 6: MONTH 3 (DAYS 61 TO 90): SECURITY, NEIGHBORS &amp; BARTER illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
+          <img class="book-art" src="images/blackout-manual-ch7.webp" alt="Chapter 7: DAY 91 &amp; BEYOND: WHEN THE LIGHTS COME BACK ON illustration" width="1600" height="900" loading="lazy" onerror="this.style.display='none'">
         </div>
       </div></section>
 
@@ -1480,7 +1569,7 @@
           <div class="card">
             <span class="badge badge-amber">USDA Safe Window: 4 Hours</span>
             <h3 style="margin-top:0.4rem;">Closed Refrigerator</h3>
-            <p style="font-size:0.85rem;">Keep the door shut. After 4 hours without power, throw out refrigerated perishables unless a thermometer shows 40°F or below.</p>
+            <p style="font-size:0.85rem;">Keep the door shut. After 4 hours without power, throw out refrigerated perishables unless you can confirm they stayed at 40°F or below. A cold reading now doesn't prove it stayed cold.</p>
             <div id="timer-fridge" class="timer-display">04:00:00</div>
             <div id="status-fridge" class="mono" style="font-size:0.76rem; margin-bottom:0.65rem; color:var(--ink-secondary);">Not started</div>
             <div style="display:flex; gap:0.45rem;">
@@ -1555,7 +1644,7 @@
             <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
               <button type="button" class="btn btn-outline btn-sm" onclick="addSafetyStamp('💉 Insulin / Cold-Pack Ice Swap')">💉 Insulin Check</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="addSafetyStamp('⚡ Generator Check (20+ ft downwind)')">⚡ Generator Check</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="addSafetyStamp('🔔 Battery CO Detector Test — OK')">🔔 CO Alarm Test</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="addSafetyStamp('🔔 Battery CO Detector Test: OK')">🔔 CO Alarm Test</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="clearSafetyStamps()">Clear</button>
             </div>
             <div id="safety-stamps-list" style="max-height:190px; overflow-y:auto; font-family:var(--font-mono); font-size:0.78rem; background:var(--bg-surface); padding:0.7rem; border-radius:var(--radius-sm); border:1px solid var(--border-hairline);">
@@ -1751,7 +1840,7 @@
               </ul>
             </div>
             <div>
-              <span class="badge badge-amber">Stage 2 · Weeks 1–4</span>
+              <span class="badge badge-amber">Stage 2 · Weeks 1 to 4</span>
               <ul style="margin:0.6rem 0 0 1.15rem; padding:0; font-size:0.88rem;">
                 <li>0.1-micron hollow-fiber gravity water filter</li>
                 <li>Camp stove + extra fuel (outdoor use only)</li>
@@ -1761,7 +1850,7 @@
               </ul>
             </div>
             <div>
-              <span class="badge badge-sage">Stage 3 · Days 30–90</span>
+              <span class="badge badge-sage">Stage 3 · Days 30 to 90</span>
               <ul style="margin:0.6rem 0 0 1.15rem; padding:0; font-size:0.88rem;">
                 <li>LiFePO4 battery + folding solar panels</li>
                 <li>55-gal HDPE water drum + first-flush diverter</li>
@@ -1834,10 +1923,10 @@
         <div class="grid-2">
           <div class="card">
             <h3>Caesar Cipher Encoder / Decoder</h3>
-            <p style="font-size:0.85rem;">Shift letters forward (Encode) or backward (Decode) by your secret family key number (1–25).</p>
+            <p style="font-size:0.85rem;">Shift letters forward (Encode) or backward (Decode) by your secret family key number (1 to 25).</p>
             <div class="grid-2" style="margin-bottom:0.65rem;">
               <div>
-                <label for="cipher-shift">Shift Key (1–25)</label>
+                <label for="cipher-shift">Shift Key (1 to 25)</label>
                 <input type="number" id="cipher-shift" min="1" max="25" value="3" oninput="runCaesarCipher()" />
               </div>
               <div>
@@ -1921,22 +2010,22 @@
               <tbody>
                 <tr>
                   <td><strong>NOAA Weather Radio</strong></td>
-                  <td class="mono">162.400 – 162.550 MHz (Ch 1–7)</td>
+                  <td class="mono">162.400 to 162.550 MHz (Ch 1 to 7)</td>
                   <td>24/7 NWS alerts &amp; civil emergency broadcasts</td>
                 </tr>
                 <tr>
                     <td><strong>FRS walkie-talkies</strong></td>
-                    <td class="mono">Ch 1–22 (Ch 1 = 462.5625 MHz)</td>
-                    <td>Short-range family and neighbor check-ins. No license for FRS radios. Channels 8–14 are limited to 0.5 watt. GMRS radios need an FCC license. Anyone can listen in.</td>
+                    <td class="mono">Ch 1 to 22 (Ch 1 = 462.5625 MHz)</td>
+                    <td>Short-range family and neighbor check-ins. No license for FRS radios. Channels 8 to 14 are limited to 0.5 watt. GMRS radios need an FCC license. Anyone can listen in.</td>
                   </tr>
                 <tr>
                   <td><strong>MURS (License-Free VHF)</strong></td>
-                  <td class="mono">151.820 – 154.600 MHz (Ch 1–5)</td>
+                  <td class="mono">151.820 to 154.600 MHz (Ch 1 to 5)</td>
                   <td>Extended wooded/suburban range over FRS</td>
                 </tr>
                 <tr>
                   <td><strong>AM Clear-Channel Stations</strong></td>
-                  <td class="mono">530 – 1700 kHz (Night Skywave)</td>
+                  <td class="mono">530 to 1700 kHz (Night Skywave)</td>
                   <td>Regional/statewide emergency broadcasts after dark</td>
                 </tr>
               </tbody>
@@ -1947,7 +2036,7 @@
             <h3>What we heard on the radio</h3>
             <p style="font-size:0.85rem;">Record station frequencies, timestamps, and instructions heard over battery radio.</p>
             <div class="gate-form-row" style="margin-bottom:0.65rem;">
-              <input type="text" id="radio-log-input" placeholder="e.g., 162.550 MHz — Boil water advisory issued for County..." />
+              <input type="text" id="radio-log-input" placeholder="e.g., 162.550 MHz: Boil water advisory issued for County..." />
               <button type="button" class="btn btn-primary btn-sm" onclick="addRadioLogEntry()">Add Log</button>
             </div>
             <div id="radio-log-list" style="max-height:200px; overflow-y:auto; font-family:var(--font-mono); font-size:0.78rem; background:var(--bg-surface); padding:0.7rem; border-radius:var(--radius-sm); border:1px solid var(--border-hairline);">
@@ -1960,7 +2049,8 @@
           <span class="badge badge-slate">Offline Reference Library</span>
           <h3 style="margin-top:0.35rem;">Build an Offline Reference Drive</h3>
           <p style="font-size:0.86rem;">
-            Keep the saved copy of this page on a USB drive. Kiwix, a free offline reader, can also store Wikipedia and its medical articles for use without internet.</p>
+            Keep the saved copy of this page on a USB drive. Kiwix, a free offline reader, can put Wikipedia and repair guides on it too. Don't rely on a wiki for medical treatment, wild plants or canning.</p>
+          <a class="btn btn-outline btn-sm" href="#offline-library">Build your offline library</a>
         </div>
 
         <!-- EMBEDDED READER FIELD BOARD -->
@@ -2040,12 +2130,11 @@
   ========================================================================= -->
   </div>
   <section class="container no-print" id="three-addresses" aria-labelledby="three-title" style="padding-block:2rem;">
-    <h2 id="three-title" style="margin-bottom:.6rem;">Why this site has three addresses</h2>
-    <p style="max-width:42rem;">I'm not being cheap. A regular web address only works while somebody keeps paying for it every year, and someday that somebody won't be me. I want this to outlast me. So it lives in three free places, run by three different outfits, and one of them is a library. If one goes dark, try the next.</p>
+    <h2 id="three-title" style="margin-bottom:.6rem;">Why this site has two addresses</h2>
+    <p style="max-width:42rem;">I'm not being cheap. A regular web address only works while somebody keeps paying for it every year, and someday that somebody won't be me. I want this to outlast me. So it lives in two free places, run by two different outfits. If one goes dark, try the next.</p>
     <ol style="margin:.8rem 0 .8rem 1.3rem; overflow-wrap:anywhere; line-height:1.9;">
       <li><a href="https://beforethelightsgoout.github.io/">beforethelightsgoout.github.io</a></li>
       <li><a href="https://beforethelightsgoout.pages.dev/">beforethelightsgoout.pages.dev</a></li>
-      <li><a href="https://web.archive.org/web/beforethelightsgoout.github.io">web.archive.org/web/beforethelightsgoout.github.io</a></li>
     </ol>
     <p style="max-width:42rem;">It's a book about backup plans. It'd be embarrassing if the website didn't have any. <strong>V</strong></p>
   </section>
@@ -2057,7 +2146,7 @@
           THE LIGHTS OUT SERIES · THE MAGIC OF V CREATIVE STUDIOS
         </div>
         <div style="font-size:0.82rem; color:var(--ink-secondary);">
-          Last updated: December 26, 2026 · Checked against the current print edition
+          Last updated: January 2, 2027 · Checked against the current print edition
         </div>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
@@ -2310,7 +2399,7 @@
           placeholder: 'Type the word from Page 29...'
         },
         {
-          question: 'Enter the Mission Verification Code printed on the title page of <em>Operation Lights Out</em>.',
+          question: 'Enter the Mission Verification Code printed on page 46 of <em>Operation Lights Out</em>.',
           placeholder: 'Type the mission code...'
         }
       ];
@@ -2512,7 +2601,7 @@
       "thaw",
       "refreeze"
     ],
-    "answer": "Keep the doors shut. A closed refrigerator stays cold about 4 hours, a half-full freezer about 24 hours and a full one about 48. After 4 hours without power, throw out refrigerated perishables unless they stayed at 40°F or below. Cook or refreeze frozen food only if it still has ice crystals or is at 40°F or below. Never judge by smell or looks. When in doubt, throw it out.",
+    "answer": "Keep the doors shut. A closed refrigerator stays cold about 4 hours, a half-full freezer about 24 hours and a full one about 48. After 4 hours without power, throw out refrigerated perishables unless they stayed at 40°F or below. A cold reading now doesn't prove it stayed cold. Cook or refreeze frozen food only if it still has ice crystals or is at 40°F or below. Never judge by smell or looks. When in doubt, throw it out.",
     "actionTab": "sec-outage",
     "actionLabel": "Start Outage Countdowns"
   },
@@ -2975,7 +3064,7 @@
           if (remMs <= 0) {
             disp.textContent = '00:00:00';
             disp.className = 'timer-display danger';
-            stat.textContent = key === 'fridge' ? 'TIME IS UP — Throw out perishables unless a thermometer shows 40°F or below' : 'TIME IS UP — Keep only food with ice crystals or at 40°F or below';
+            stat.textContent = key === 'fridge' ? 'TIME IS UP. Throw out perishables unless you can confirm they stayed at 40°F or below. A cold reading now doesn\'t prove it stayed cold.' : 'TIME IS UP — Keep only food with ice crystals or at 40°F or below';
           } else {
             const totalSec = Math.floor(remMs / 1000);
             const h = Math.floor(totalSec / 3600);
@@ -3424,7 +3513,7 @@
 
       window.downloadPlainTextManual = function () {
         if (!isPortalUnlocked()) return;
-        const lines = ["BEFORE THE LIGHTS GO OUT: OFFLINE QUICK REFERENCE", "The Lights Out Series · The Magic of V Creative Studios · January 2027 edition, updated Dec 26, 2026", "General information, not medical, legal or electrical advice. In an emergency, call 911.", "", "1. THE FIRST 60 MINUTES", "- Smell gas? Get out. Leave without touching switches or using flames, and call for help from outside. Otherwise use battery lights, not candles.", "- Look outside. Is the whole area dark? Check official alerts. Leave one light switched on so you know when power returns, and turn off or unplug the rest.", "- Check medical gear and CO alarms. See how long oxygen or CPAP backups will last. Keep insulin cool, never frozen, and follow its label. If you depend on powered medical equipment, arrange help or relocate early.", "- Shut the fridge and freezer. Tape them closed and start the food clock.", "- Fill clean containers with tap water only if your supply is safe. Close the water main only if your utility tells you to.", "- Turn on a weather radio and send one family text. Use low-power mode, but keep your phone on with emergency alerts enabled. Do not use airplane mode.", "- Know when to go. Follow evacuation orders right away. Leave early for fire, a suspected gas leak, rising water, violence, dangerous heat or cold, failing medical equipment, or not enough safe water.", "", "2. ANSWERS FROM THE BOOK", "", "EMERGENCY BLEACH WATER DISINFECTION (Section 2.2 & Appendix A)", "Boiling is best: a full rolling boil for 1 minute, or 3 minutes above 6,500 feet. If you can't boil, use plain, unscented 5% to 9% household bleach and follow the label's drinking-water directions first. Otherwise add 8 drops per gallon of clear water, or 16 drops if it is cloudy, colored or very cold. Stir and wait at least 30 minutes. Bleach does not reliably kill Cryptosporidium, so filter or boil surface water. None of this removes chemicals.", "", "ROOF RAINWATER AND FIRST-FLUSH DIVERTER (Section 2.1)", "Gallons = inches of rain × square feet of roof × 0.623. Run gutters into clean barrels. A first-flush diverter reduces roof debris, but it does not remove all harmful chemicals or germs, so treat the water before drinking it.", "", "FRIDGE & FREEZER SAFE HOURS (Section 1.4)", "Keep the doors shut. A closed refrigerator stays cold about 4 hours, a half-full freezer about 24 hours and a full one about 48. After 4 hours without power, throw out refrigerated perishables unless they stayed at 40°F or below. Cook or refreeze frozen food only if it still has ice crystals or is at 40°F or below. Never judge by smell or looks. When in doubt, throw it out.", "", "WHEN TO LEAVE HOME (Section 1.1)", "Follow evacuation orders immediately. Leave for a safe place if you're threatened by fire, a suspected gas leak, rising floodwater, violence, dangerous temperatures, medical equipment failure, or not enough safe water. Don't wait for it to become life-threatening. If you smell gas, get out without touching switches or using flames, and call for help from outside. Take supplies only if it doesn't slow you down.", "", "CARBON MONOXIDE ALARM (Section 3.5)", "If an alarm sounds or you suspect CO poisoning, get everyone outside immediately and call 911 from outside. Don't stop to investigate, turn off appliances or open windows. Don't go back in until emergency personnel say it's safe. Warning signs include headache, dizziness, weakness, upset stomach, vomiting, chest pain and confusion. Put battery CO alarms on every level and outside each sleeping area, and test them monthly.", "", "GENERATORS, GRILLS AND CARS (Sections 0.4, 3.4 & 4.6)", "Run a generator outdoors only, at least 20 feet from doors, windows and vents, with the exhaust pointed away. Never use a grill, charcoal or an outdoor camp stove indoors. Never run a car in a garage, even with the door open. Never plug a generator, inverter or EV into a wall outlet: it can kill a utility worker. House wiring needs a transfer switch installed by a qualified electrician.", "", "INDOOR HEATERS (Section 4.3)", "Use only heaters approved for indoor use and follow the manual, including its fresh-air opening. Keep 3 feet clear all around, run a CO alarm, and turn the heater off before you sleep. A heater's low-oxygen sensor is not a CO detector. Refuel kerosene heaters outdoors after they cool, with the specified fuel only. Never heat a room with an oven, grill or camp stove.", "", "WINTER TENT-IN-A-ROOM (Section 4.1)", "Pitch a small dome tent in the center of one room, drape wool blankets over it, and put cardboard and foam pads under everyone. Bubble wrap on damp window glass slows heat loss. Keep emergency exits clear. Never run a heater, stove or lantern inside the tent. A tent helps, but it can't guarantee a safe temperature, so relocate if the room gets dangerously cold. Shivering, confusion, slurred speech or drowsiness can mean hypothermia: get medical help.", "", "HEAT EXHAUSTION AND HEATSTROKE (Section 4.2)", "Heatstroke signs in the heat are confusion, slurred speech, staggering, seizures or fainting. Call 911 immediately and don't wait for a temperature reading. Cool the person fast with a cold-water bath if it's safe and you can keep their airway above water, or with cold wet cloths and fanning. Give nothing to drink. For heat exhaustion (heavy sweating, weakness, dizziness, nausea), move somewhere cool, loosen clothing, and give small sips only if fully alert. Get help if they vomit, get worse, or aren't better within an hour.", "", "ORAL REHYDRATION SOLUTION (ORS) (Section 5.1)", "Commercial ORS packets, mixed as directed, are best. The emergency homemade version is 1 liter of safe water + 6 level teaspoons of sugar + 1/2 level teaspoon of table salt, and nothing else. Measure carefully, because too much salt is dangerous. Give frequent small sips and discard what's left after 24 hours. Don't use loperamide with a fever or bloody stool, or for children without medical advice. Get urgent care for persistent vomiting, bloody stool, high fever or little urine. Call 911 for confusion, collapse or severe drowsiness.", "", "INSULIN WITHOUT A FRIDGE (Section 5.3)", "Follow your insulin's label first. Unopened insulin is ideally kept at 36°F to 46°F. In an emergency, the FDA says many insulin vials and cartridges can stay at 59°F to 86°F for up to 28 days. Write down the date it left the fridge. Keep it out of sun and heat and never let it freeze; don't use insulin that has frozen. A clay Zeer pot won't reach fridge temperature. Watch blood sugar closely and ask a pharmacist or doctor if you're unsure.", "", "WOUND CARE (Section 5.2)", "For life-threatening bleeding, call 911 and press hard without letting up. Rinse minor wounds gently with safe running water. Don't pour alcohol or peroxide into a deep wound. Cover with a clean nonstick dressing. Don't close deep, dirty, infected or bite wounds; get medical care. Spreading redness, red streaks, pus, worsening pain or fever may mean infection and need urgent care. Tetanus boosters are due every 10 years, or 5 years for a dirty or major wound.", "", "HAYBOX AND WONDERBAG COOKING, AND SPROUTS (Sections 3.3 & 3.6)", "An insulated cooker finishes a hot pot of food without more fuel. Follow a tested recipe and the cooker's directions, check the food with a thermometer, and hold it at 140°F or above. No fixed time guarantees safety. Use outdoor stoves outdoors only. For sprouts, use certified sprouting seed and rinse twice a day with treated water. Children, older adults, pregnant women and anyone with a weak immune system should not eat raw sprouts. Cooking them thoroughly is safer for everyone.", "", "TWO-BUCKET DRY TOILET (Section 2.3)", "Stop flushing if drains gurgle, sewage backs up, or the lift stations are down. Bucket 1 is urine only. Follow local guidance for disposal, and clean it with soap and water. NEVER add bleach: bleach plus urine makes toxic gas. Bucket 2 is solids only. Line it with a heavy contractor bag, cover each use with two cups of sawdust, peat moss, dry leaves or cool wood ash, and keep the lid on. Store sealed bags away from food, kids, animals and water until you can dispose of them as authorities direct. Wash hands every time.", "", "DOOR AND WINDOW SECURITY (Sections 0.5 & 6.2)", "If someone is trying to get in right now, stay inside and call 911. To prepare ahead: swap short strike-plate and hinge screws for manufacturer-approved structural screws, checking for hidden wiring and pipes. Add steel jamb reinforcers and shatter-resistant film on ground-floor glass. Whatever you add, every door and escape window must still open easily from inside. Plant thorny shrubs away from escape windows.", "", "SOLAR AND LIFEPO4 BATTERIES (Sections 0.4, 4.4 & 4.5)", "The book's basic setup is 400 to 800 watts of panels, a 30 to 60 amp MPPT charge controller, a 12.8V 200 to 400Ah LiFePO4 bank, and a 1,000 to 1,500 watt pure sine inverter, with rated wiring and fuses and qualified installation advice. Never charge a LiFePO4 battery below 32°F. Follow the maker's discharge limits. Turn the inverter off when idle. Tilt panels at your latitude in spring and fall, plus 15° in winter, minus 15° in summer. Shade on one cell can cut the whole string.", "", "WILD PLANTS AND MUSHROOMS (Section 3.8)", "If you aren't 100% certain what a plant is, don't eat it. Never eat wild mushrooms. Skip anything in the carrot and parsley family: hemlock can kill with one bite. Don't trust phone apps, or what animals eat, or a taste test. If you suspect poisoning, call Poison Control at 1-800-222-1222 right away without waiting for symptoms. Call 911 for collapse, a seizure or trouble breathing.", "", "WHEN THE POWER COMES BACK (Section 7.1)", "Follow your utility's instructions. Don't re-energize wet or damaged equipment. If lights look unusually dim or bright, shut off the main breaker if it's safe and call the utility. Unplug sensitive electronics. Once power is steady, turn circuits on a few minutes apart, essentials first. If an electric water heater was drained, refill it before switching its breaker on. Leave testing and repairs to a qualified electrician. Follow any boil-water notice until it's lifted.", "", "DON'T FALL FOR THE FEED: 8 VIRAL MYTHS (Chapters 0 to 5)", "(1) Open bathtubs are for flushing water, not drinking water. (2) Buried shipping containers buckle. (3) Bleach in your main line wrecks plumbing. (4) Boiling doesn't remove chemicals or metals. (5) A flowerpot over tealights doesn't heat a house. (6) The Universal Edibility Test can't prove a plant is safe. (7) An idling car can't power your house. (8) Fish antibiotics aren't approved or checked for people.", "", "JUNIOR FIELD AGENT RULES & WINDOW SIGNALS (Operation Lights Out)", "Kids save flashlight batteries, keep the fridge door shut, and never touch stoves, generators or downed wires. If something feels unsafe, find a grown-up or call 911. Window cards: Green means all clear, Yellow means a non-urgent need, Red means urgent help.", "", "3. FORMULAS", "- Water: at least 1 gallon per person per day, plus about 1 oz per pound of pet per day.", "- Rain: gallons = inches of rain x roof square feet x 0.623.", "- Power: watts = volts x amps. Divide AC watts by inverter efficiency for battery draw.", "", "4. WINDOW CARDS", "- GREEN: safe and OK.", "- YELLOW: non-urgent need.", "- RED: urgent. Call 911 and check on us.", "", "Poison Control: 1-800-222-1222", "https://beforethelightsgoout.github.io"].join('\n');
+        const lines = ["BEFORE THE LIGHTS GO OUT: OFFLINE QUICK REFERENCE", "The Lights Out Series · The Magic of V Creative Studios · January 2027 edition, updated Jan 1, 2027", "General information, not medical, legal or electrical advice. In an emergency, call 911.", "", "1. THE FIRST 60 MINUTES", "- Smell gas? Get out. Leave without touching switches or using flames, and call for help from outside. Otherwise use battery lights, not candles.", "- Look outside. Is the whole area dark? Check official alerts. Leave one light switched on so you know when power returns, and turn off or unplug the rest.", "- Check medical gear and CO alarms. See how long oxygen or CPAP backups will last. Keep insulin cool, never frozen, and follow its label. If you depend on powered medical equipment, arrange help or relocate early.", "- Shut the fridge and freezer. Tape them closed and start the food clock.", "- Fill clean containers with tap water only if your supply is safe. Close the water main only if your utility tells you to.", "- Turn on a weather radio and send one family text. Use low-power mode, but keep your phone on with emergency alerts enabled. Do not use airplane mode.", "- Know when to go. Follow evacuation orders right away. Leave early for fire, a suspected gas leak, rising water, violence, dangerous heat or cold, failing medical equipment, or not enough safe water.", "", "2. ANSWERS FROM THE BOOK", "", "EMERGENCY BLEACH WATER DISINFECTION (Section 2.2 & Appendix A)", "Boiling is best: a full rolling boil for 1 minute, or 3 minutes above 6,500 feet. If you can't boil, use plain, unscented 5% to 9% household bleach and follow the label's drinking-water directions first. Otherwise add 8 drops per gallon of clear water, or 16 drops if it is cloudy, colored or very cold. Stir and wait at least 30 minutes. Bleach does not reliably kill Cryptosporidium, so filter or boil surface water. None of this removes chemicals.", "", "ROOF RAINWATER AND FIRST-FLUSH DIVERTER (Section 2.1)", "Gallons = inches of rain × square feet of roof × 0.623. Run gutters into clean barrels. A first-flush diverter reduces roof debris, but it does not remove all harmful chemicals or germs, so treat the water before drinking it.", "", "FRIDGE & FREEZER SAFE HOURS (Section 1.4)", "Keep the doors shut. A closed refrigerator stays cold about 4 hours, a half-full freezer about 24 hours and a full one about 48. After 4 hours without power, throw out refrigerated perishables unless they stayed at 40°F or below. A cold reading now doesn't prove it stayed cold. Cook or refreeze frozen food only if it still has ice crystals or is at 40°F or below. Never judge by smell or looks. When in doubt, throw it out.", "", "WHEN TO LEAVE HOME (Section 1.1)", "Follow evacuation orders immediately. Leave for a safe place if you're threatened by fire, a suspected gas leak, rising floodwater, violence, dangerous temperatures, medical equipment failure, or not enough safe water. Don't wait for it to become life-threatening. If you smell gas, get out without touching switches or using flames, and call for help from outside. Take supplies only if it doesn't slow you down.", "", "CARBON MONOXIDE ALARM (Section 3.5)", "If an alarm sounds or you suspect CO poisoning, get everyone outside immediately and call 911 from outside. Don't stop to investigate, turn off appliances or open windows. Don't go back in until emergency personnel say it's safe. Warning signs include headache, dizziness, weakness, upset stomach, vomiting, chest pain and confusion. Put battery CO alarms on every level and outside each sleeping area, and test them monthly.", "", "GENERATORS, GRILLS AND CARS (Sections 0.4, 3.4 & 4.6)", "Run a generator outdoors only, at least 20 feet from doors, windows and vents, with the exhaust pointed away. Never use a grill, charcoal or an outdoor camp stove indoors. Never run a car in a garage, even with the door open. Never plug a generator, inverter or EV into a wall outlet: it can kill a utility worker. House wiring needs a transfer switch installed by a qualified electrician.", "", "INDOOR HEATERS (Section 4.3)", "Use only heaters approved for indoor use and follow the manual, including its fresh-air opening. Keep 3 feet clear all around, run a CO alarm, and turn the heater off before you sleep. A heater's low-oxygen sensor is not a CO detector. Refuel kerosene heaters outdoors after they cool, with the specified fuel only. Never heat a room with an oven, grill or camp stove.", "", "WINTER TENT-IN-A-ROOM (Section 4.1)", "Pitch a small dome tent in the center of one room, drape wool blankets over it, and put cardboard and foam pads under everyone. Bubble wrap on damp window glass slows heat loss. Keep emergency exits clear. Never run a heater, stove or lantern inside the tent. A tent helps, but it can't guarantee a safe temperature, so relocate if the room gets dangerously cold. Shivering, confusion, slurred speech or drowsiness can mean hypothermia: get medical help.", "", "HEAT EXHAUSTION AND HEATSTROKE (Section 4.2)", "Heatstroke signs in the heat are confusion, slurred speech, staggering, seizures or fainting. Call 911 immediately and don't wait for a temperature reading. Cool the person fast with a cold-water bath if it's safe and you can keep their airway above water, or with cold wet cloths and fanning. Give nothing to drink. For heat exhaustion (heavy sweating, weakness, dizziness, nausea), move somewhere cool, loosen clothing, and give small sips only if fully alert. Get help if they vomit, get worse, or aren't better within an hour.", "", "ORAL REHYDRATION SOLUTION (ORS) (Section 5.1)", "Commercial ORS packets, mixed as directed, are best. The emergency homemade version is 1 liter of safe water + 6 level teaspoons of sugar + 1/2 level teaspoon of table salt, and nothing else. Measure carefully, because too much salt is dangerous. Give frequent small sips and discard what's left after 24 hours. Don't use loperamide with a fever or bloody stool, or for children without medical advice. Get urgent care for persistent vomiting, bloody stool, high fever or little urine. Call 911 for confusion, collapse or severe drowsiness.", "", "INSULIN WITHOUT A FRIDGE (Section 5.3)", "Follow your insulin's label first. Unopened insulin is ideally kept at 36°F to 46°F. In an emergency, the FDA says many insulin vials and cartridges can stay at 59°F to 86°F for up to 28 days. Write down the date it left the fridge. Keep it out of sun and heat and never let it freeze; don't use insulin that has frozen. A clay Zeer pot won't reach fridge temperature. Watch blood sugar closely and ask a pharmacist or doctor if you're unsure.", "", "WOUND CARE (Section 5.2)", "For life-threatening bleeding, call 911 and press hard without letting up. Rinse minor wounds gently with safe running water. Don't pour alcohol or peroxide into a deep wound. Cover with a clean nonstick dressing. Don't close deep, dirty, infected or bite wounds; get medical care. Spreading redness, red streaks, pus, worsening pain or fever may mean infection and need urgent care. Tetanus boosters are due every 10 years, or 5 years for a dirty or major wound.", "", "HAYBOX AND WONDERBAG COOKING, AND SPROUTS (Sections 3.3 & 3.6)", "An insulated cooker finishes a hot pot of food without more fuel. Follow a tested recipe and the cooker's directions, check the food with a thermometer, and hold it at 140°F or above. No fixed time guarantees safety. Use outdoor stoves outdoors only. For sprouts, use certified sprouting seed and rinse twice a day with treated water. Children, older adults, pregnant women and anyone with a weak immune system should not eat raw sprouts. Cooking them thoroughly is safer for everyone.", "", "TWO-BUCKET DRY TOILET (Section 2.3)", "Stop flushing if drains gurgle, sewage backs up, or the lift stations are down. Bucket 1 is urine only. Follow local guidance for disposal, and clean it with soap and water. NEVER add bleach: bleach plus urine makes toxic gas. Bucket 2 is solids only. Line it with a heavy contractor bag, cover each use with two cups of sawdust, peat moss, dry leaves or cool wood ash, and keep the lid on. Store sealed bags away from food, kids, animals and water until you can dispose of them as authorities direct. Wash hands every time.", "", "DOOR AND WINDOW SECURITY (Sections 0.5 & 6.2)", "If someone is trying to get in right now, stay inside and call 911. To prepare ahead: swap short strike-plate and hinge screws for manufacturer-approved structural screws, checking for hidden wiring and pipes. Add steel jamb reinforcers and shatter-resistant film on ground-floor glass. Whatever you add, every door and escape window must still open easily from inside. Plant thorny shrubs away from escape windows.", "", "SOLAR AND LIFEPO4 BATTERIES (Sections 0.4, 4.4 & 4.5)", "The book's basic setup is 400 to 800 watts of panels, a 30 to 60 amp MPPT charge controller, a 12.8V 200 to 400Ah LiFePO4 bank, and a 1,000 to 1,500 watt pure sine inverter, with rated wiring and fuses and qualified installation advice. Never charge a LiFePO4 battery below 32°F. Follow the maker's discharge limits. Turn the inverter off when idle. Tilt panels at your latitude in spring and fall, plus 15° in winter, minus 15° in summer. Shade on one cell can cut the whole string.", "", "WILD PLANTS AND MUSHROOMS (Section 3.8)", "If you aren't 100% certain what a plant is, don't eat it. Never eat wild mushrooms. Skip anything in the carrot and parsley family: hemlock can kill with one bite. Don't trust phone apps, or what animals eat, or a taste test. If you suspect poisoning, call Poison Control at 1-800-222-1222 right away without waiting for symptoms. Call 911 for collapse, a seizure or trouble breathing.", "", "WHEN THE POWER COMES BACK (Section 7.1)", "Follow your utility's instructions. Don't re-energize wet or damaged equipment. If lights look unusually dim or bright, shut off the main breaker if it's safe and call the utility. Unplug sensitive electronics. Once power is steady, turn circuits on a few minutes apart, essentials first. If an electric water heater was drained, refill it before switching its breaker on. Leave testing and repairs to a qualified electrician. Follow any boil-water notice until it's lifted.", "", "DON'T FALL FOR THE FEED: 8 VIRAL MYTHS (Chapters 0 to 5)", "(1) Open bathtubs are for flushing water, not drinking water. (2) Buried shipping containers buckle. (3) Bleach in your main line wrecks plumbing. (4) Boiling doesn't remove chemicals or metals. (5) A flowerpot over tealights doesn't heat a house. (6) The Universal Edibility Test can't prove a plant is safe. (7) An idling car can't power your house. (8) Fish antibiotics aren't approved or checked for people.", "", "JUNIOR FIELD AGENT RULES & WINDOW SIGNALS (Operation Lights Out)", "Kids save flashlight batteries, keep the fridge door shut, and never touch stoves, generators or downed wires. If something feels unsafe, find a grown-up or call 911. Window cards: Green means all clear, Yellow means a non-urgent need, Red means urgent help.", "", "3. FORMULAS", "- Water: at least 1 gallon per person per day, plus about 1 oz per pound of pet per day.", "- Rain: gallons = inches of rain x roof square feet x 0.623.", "- Power: watts = volts x amps. Divide AC watts by inverter efficiency for battery draw.", "", "4. WINDOW CARDS", "- GREEN: safe and OK.", "- YELLOW: non-urgent need.", "- RED: urgent. Call 911 and check on us.", "", "Poison Control: 1-800-222-1222", "https://beforethelightsgoout.github.io"].join('\n');
         triggerFileDownload('beforethelightsgoout-manual.txt', lines, 'text/plain;charset=utf-8');
         showToast('Downloaded plain-text backup: beforethelightsgoout-manual.txt');
       };
@@ -3543,11 +3632,11 @@
     /* ---------- VIEWS ---------- */
     const VIEWS = ['home', 'now', 'ready', 'signal', 'book'];
     function show() {
-      const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : 'home';
+      const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : h === 'offline-library' ? 'ready' : 'home';
       VIEWS.forEach(x => $('view-' + x).classList.toggle('active', x === v));
       document.querySelectorAll('#main-nav a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
       document.body.classList.toggle('on-book', v === 'book'); $('three-addresses').style.display = v === 'home' ? '' : 'none';
-      window.scrollTo(0, 0); renderResume();
+      window.scrollTo(0, 0); renderResume(); if (h === 'offline-library') setTimeout(() => $(h).scrollIntoView({ behavior: 'instant' }), 60);
     }
     window.addEventListener('hashchange', show);
 
@@ -3590,7 +3679,7 @@
       const o = load('out', null), ul = $('food-list'); ul.replaceChildren();
       $('out-line').textContent = o ? 'Power went out at ' + when(o) + '. That was ' + span(Date.now() - o) + ' ago.' : '';
       if (!o) return;
-      [['Fridge', 4, 'Throw out meat, milk, eggs and leftovers unless a thermometer shows 40°F or below.'], ['Freezer, half full', 24, 'Keep only food that still has ice crystals or is at 40°F or below.'], ['Freezer, full', 48, 'Keep only food that still has ice crystals or is at 40°F or below.']].forEach(([n, h, bad]) => {
+      [['Fridge', 4, 'Throw out meat, milk, eggs and leftovers unless you can confirm they stayed at 40°F or below. A cold reading now doesn\'t prove it stayed cold.'], ['Freezer, half full', 24, 'Keep only food that still has ice crystals or is at 40°F or below.'], ['Freezer, full', 48, 'Keep only food that still has ice crystals or is at 40°F or below.']].forEach(([n, h, bad]) => {
         const left = o + h * 36e5 - Date.now();
         ul.append(el('li', {}, el('b', { textContent: n }), el('span', { className: left > 0 ? 't' : 't bad', textContent: left > 0 ? 'Good until about ' + when(o + h * 36e5) + ' if it stays shut. ' + span(left) + ' left.' : 'Time is up. ' + bad })));
       });
@@ -3763,5 +3852,6 @@
     });
   })();
   </script>
+<script>addEventListener('load',()=>{if('serviceWorker'in navigator&&/^http/.test(location.protocol))setTimeout(()=>navigator.serviceWorker.register('pocket-kit/sw.js').catch(()=>{}),3000)});</script>
 </body>
 </html>
